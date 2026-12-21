@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-clipboard2-heart"></i> Наши услуги</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <h2 class="h5">Категории</h2>
+        <div class="list-group">
+            <a href="{% url 'clinic:service_list' %}" class="list-group-item list-group-item-action">Все категории</a>
+            {% for cat in categories %}
+            <a href="?category={{ cat.pk }}" class="list-group-item list-group-item-action {% if selected_category == cat.pk|stringformat:'s' %}active{% endif %}">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-9">
+        <form method="get" class="card p-3 mb-3">
+            {{ form.category }}
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4"><label class="form-label small">{{ form.search.label }}</label>{{ form.search }}</div>
+                <div class="col-md-2"><label class="form-label small">{{ form.min_price.label }}</label>{{ form.min_price }}</div>
+                <div class="col-md-2"><label class="form-label small">{{ form.max_price.label }}</label>{{ form.max_price }}</div>
+                <div class="col-md-2"><label class="form-label small">{{ form.max_duration.label }}</label>{{ form.max_duration }}</div>
+                <div class="col-md-2"><label class="form-label small">{{ form.sort.label }}</label>{{ form.sort }}</div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i> Найти</button>
+                    <a href="{% url 'clinic:service_list' %}" class="btn btn-outline-secondary btn-sm">Сбросить</a>
+                </div>
+            </div>
+            {% if form.non_field_errors %}<div class="text-danger small mt-2">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}{% if field.errors %}<div class="text-danger small">{{ field.label }}: {{ field.errors|join:", " }}</div>{% endif %}{% endfor %}
+        </form>
+
+        {% if services %}
+        <div class="row g-3">
+            {% for service in services %}
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">{{ service.category.name }}</span>
+                        <h2 class="h5 card-title">{{ service.name }}</h2>
+                        <p class="card-text text-muted">{{ service.description|truncatewords:15 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-bold text-primary">{{ service.price }} руб.</span>
+                            <span class="text-muted"><i class="bi bi-clock"></i> {{ service.duration_minutes }} мин</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'clinic:service_detail' service.pk %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                        {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'clinic:cart_add' service.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-cart-plus"></i> В корзину</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info">Услуги не найдены. Попробуйте изменить параметры поиска.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

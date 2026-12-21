@@ -1,0 +1,32 @@
+_______________ coverage: platform linux, python 3.13.17-final-0 _______________
+
+Name                                      Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------
+accounts/admin.py                             1      0 100.0%
+accounts/forms.py                            53      2  96.2%   55-56
+accounts/models.py                            1      0 100.0%
+accounts/urls.py                              5      0 100.0%
+accounts/views.py                            46      2  95.7%   14, 67
+clinic/admin.py                             163     13  92.0%   34, 50, 81, 85-87, 100, 117, 130-131, 183-185
+clinic/context_processors.py                 18      0 100.0%
+clinic/forms.py                             101      1  99.0%   52
+clinic/lorem.py                              15      0 100.0%
+clinic/management/commands/load_data.py     138      3  97.8%   36, 327-328
+clinic/models.py                            385     19  95.1%   59, 72, 119, 175-178, 217, 237, 260, 311, 325, 342, 361, 431, 452, 470, 487, 536
+clinic/search.py                             19      0 100.0%
+clinic/shop.py                               39      0 100.0%
+clinic/templatetags/tz_extras.py             43      1  97.7%   28
+clinic/urls.py                                4      0 100.0%
+clinic/views.py                             330     21  93.6%   96, 100, 102, 127-129, 156-158, 182, 278, 280, 340, 342, 348, 371-375, 544-545, 548
+clinic/views_shop.py                         86      1  98.8%   98
+medical_center/urls.py                        5      0 100.0%
+pages/admin.py                                1      0 100.0%
+pages/models.py                               1      0 100.0%
+pages/urls.py                                 4      0 100.0%
+pages/views.py                               23      0 100.0%
+-----------------------------------------------------------------------
+TOTAL                                      1481     63  95.7%
+
+7 empty files skipped.
+Required test coverage of 70.0% reached. Total coverage: 95.75%
+264 passed, 18 xfailed in 5.93s

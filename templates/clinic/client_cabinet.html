@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load tz_extras %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-person-circle"></i> Личный кабинет</h1>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">{{ user.get_full_name|default:user.username }}</h2>
+                {% if patient.blood_type %}<p><strong>Группа крови:</strong> {{ patient.blood_type }}</p>{% endif %}
+                {% if patient.get_age %}<p><strong>Возраст:</strong> {{ patient.get_age }} лет</p>{% endif %}
+                <p><strong>Оплачено услуг на сумму:</strong> {{ total_spent }} руб.</p>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-secondary">Редактировать профиль</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header bg-success text-white">Промокоды и акции</div>
+            <div class="card-body">
+                {% for promo in promos %}
+                {% if promo.is_currently_valid %}
+                <div class="mb-2 p-2 border rounded">
+                    <strong class="text-success">{{ promo.code }}</strong> — скидка {{ promo.discount_percent }}%
+                    <br><small class="text-muted">до {{ promo.valid_to|date:"d/m/Y" }}</small>
+                </div>
+                {% endif %}
+                {% empty %}
+                <p class="text-muted">Нет активных промокодов.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5">Мои записи</h2>
+            <a href="{% url 'clinic:appointment_create' %}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus"></i> Записаться
+            </a>
+        </div>
+
+        <h2 class="h6 text-muted">Предстоящие</h2>
+        {% for appt in upcoming %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>{% dual_dt appt.appointment_date %}</strong>
+                        <span class="badge bg-info ms-2">{{ appt.get_status_display }}</span><br>
+                        Врач: <a href="{% url 'clinic:doctor_detail' appt.doctor.pk %}">{{ appt.doctor.get_full_name }}</a><br>
+                        {% if appt.services.all %}
+                        Услуги: {% for s in appt.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}<br>
+                        <strong>Итого: {{ appt.get_total_cost }} руб.</strong>
+                        {% endif %}
+                        <br><small class="text-muted">Создано: {% dual_dt appt.created_at %}; изменено: {% dual_dt appt.updated_at %}</small>
+                    </div>
+                    <form method="post" action="{% url 'clinic:appointment_cancel' appt.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Отменить запись?')">Отменить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">Нет предстоящих записей.</p>
+        {% endfor %}
+
+        <h2 class="h6 text-muted mt-3">История</h2>
+        {% for appt in past|slice:":5" %}
+        <div class="card mb-2 border-secondary">
+            <div class="card-body">
+                <strong>{{ appt.appointment_date|date:"d/m/Y H:i" }}</strong>
+                <span class="badge bg-secondary ms-2">{{ appt.get_status_display }}</span><br>
+                Врач: {{ appt.doctor.get_full_name }}<br>
+                {% if appt.get_total_cost %}Стоимость: {{ appt.get_total_cost }} руб.{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">История посещений пуста.</p>
+        {% endfor %}
+
+        <h2 class="h5 mt-4">Мои покупки</h2>
+        {% for order in orders %}
+        <div class="card mb-2">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{% url 'clinic:order_detail' order.pk %}"><strong>Заказ №{{ order.pk }}</strong></a>
+                    <span class="badge bg-success ms-2">{{ order.get_status_display }}</span><br>
+                    <small class="text-muted">{% dual_dt order.created_at %}</small><br>
+                    {% for item in order.items.all %}{{ item.service_name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </div>
+                <strong>{{ order.total }} руб.</strong>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">Покупок пока нет. <a href="{% url 'clinic:service_list' %}">Выбрать услуги</a></p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

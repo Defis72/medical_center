@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Курс валют{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-currency-exchange"></i> Курс валют (BYN)</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if rates %}
+<div class="card" style="max-width:400px">
+    <div class="card-body">
+        <table class="table">
+            <thead><tr><th>Валюта</th><th>Курс (1 BYN =)</th></tr></thead>
+            <tbody>
+            {% for currency, rate in rates.items %}
+            <tr><td>{{ currency }}</td><td>{{ rate }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <small class="text-muted">* Демонстрационные данные (настройте API ключ)</small>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

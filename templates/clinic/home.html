@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load tz_extras %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-3">
+    {% if company.logo %}<img src="{{ company.logo.url }}" alt="Логотип" height="60" class="me-3">{% endif %}
+    <h1 class="h2 mb-0">{{ company.name|default:"Медицинский центр «Здоровье»" }}</h1>
+</div>
+
+{% if banners %}
+<div id="bannerCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        {% for b in banners %}<button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="{{ forloop.counter0 }}"{% if forloop.first %} class="active"{% endif %}></button>{% endfor %}
+    </div>
+    <div class="carousel-inner rounded-3">
+        {% for b in banners %}
+        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+            {% if b.link %}<a href="{{ b.link }}">{% endif %}
+            <img src="{{ b.image.url }}" class="d-block w-100" alt="{{ b.title }}" style="max-height:340px;object-fit:cover">
+            {% if b.link %}</a>{% endif %}
+            <div class="carousel-caption d-none d-md-block"><p class="h5 bg-dark bg-opacity-50 d-inline-block px-3 py-1 rounded">{{ b.title }}</p></div>
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+{% endif %}
+
+<div class="mb-4">
+    <a href="{% url 'clinic:service_list' %}" class="btn btn-primary btn-lg me-2">Наши услуги</a>
+    {% if not user.is_authenticated %}
+    <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary btn-lg">Записаться</a>
+    {% else %}
+    <a href="{% url 'clinic:appointment_create' %}" class="btn btn-outline-primary btn-lg">Записаться на приём</a>
+    {% endif %}
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-center p-4">
+            <i class="bi bi-clipboard2-heart fs-1 text-primary"></i>
+            <p class="h3 mt-2">{{ services_count }}</p>
+            <p class="text-muted">Услуг</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-4">
+            <i class="bi bi-person-badge fs-1 text-success"></i>
+            <p class="h3 mt-2">{{ doctors_count }}</p>
+            <p class="text-muted">Врачей</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-4">
+            <i class="bi bi-award fs-1 text-warning"></i>
+            <p class="h3 mt-2">20+</p>
+            <p class="text-muted">Лет опыта</p>
+        </div>
+    </div>
+</div>
+
+<section aria-labelledby="catalog-h">
+<h2 id="catalog-h" class="h3">Каталог услуг</h2>
+<div class="row g-3 mb-5">
+    {% for cat in categories %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header"><strong>{{ cat.name }}</strong></div>
+            <ul class="list-group list-group-flush">
+                {% for s in cat.services.all %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <a href="{% url 'clinic:service_detail' s.pk %}">{{ s.name }}</a>
+                    <span class="text-muted">{{ s.price }} руб.</span>
+                </li>
+                {% empty %}<li class="list-group-item text-muted">Нет услуг</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</section>
+
+{% if latest_article %}
+<article class="card mb-4 border-primary">
+    <header class="card-header bg-primary text-white">Последняя публикация</header>
+    <div class="card-body">
+        <h2 class="h4">{{ latest_article.title }}</h2>
+        <p class="mb-1">{{ latest_article.summary|default:latest_article.content|truncatewords:30 }}</p>
+        <small class="text-muted"><time datetime="{{ latest_article.published_at|date:'Y-m-d' }}">{{ latest_article.published_at|date:"d/m/Y" }}</time></small>
+        <a href="{% url 'pages:news_detail' latest_article.pk %}" class="btn btn-sm btn-primary ms-2">Читать далее</a>
+    </div>
+</article>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h6 text-muted">Сегодня</h2>
+            <div class="fs-5">{% user_now %}</div>
+            <small class="text-muted">Часовой пояс: {{ user_tz|default:"определяется браузером" }}</small>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h6 text-muted">Календарь</h2>
+            <pre class="mb-0">{% text_calendar %}</pre>
+        </div>
+    </div>
+</div>
+
+{% if news %}
+<section aria-labelledby="news-h">
+<h2 id="news-h" class="h3">Последние новости</h2>
+<div class="row g-3 mb-4">
+    {% for article in news %}
+    <div class="col-md-4">
+        <article class="card h-100">
+            <div class="card-body">
+                <h3 class="h5 card-title">{{ article.title }}</h3>
+                <p class="card-text text-muted">{{ article.summary|default:article.content|truncatewords:20 }}</p>
+                <a href="{% url 'pages:news_detail' article.pk %}" class="btn btn-sm btn-outline-primary">Читать далее</a>
+            </div>
+            <footer class="card-footer text-muted"><small><time datetime="{{ article.published_at|date:'Y-m-d' }}">{{ article.published_at|date:"d/m/Y" }}</time></small></footer>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if reviews %}
+<section aria-labelledby="rev-h">
+<h2 id="rev-h" class="h3">Отзывы пациентов</h2>
+<div class="row g-3">
+    {% for review in reviews %}
+    <div class="col-md-4">
+        <figure class="card h-100 mb-0">
+            <blockquote class="card-body mb-0">
+                <div class="mb-2" role="img" aria-label="Оценка {{ review.rating }} из 5">{% for i in "12345" %}{% if forloop.counter <= review.rating %}⭐{% endif %}{% endfor %}</div>
+                <p class="card-text">{{ review.text|truncatewords:25 }}</p>
+            </blockquote>
+            <figcaption class="card-footer text-muted"><small>— <cite>{{ review.author.username }}</cite></small></figcaption>
+        </figure>
+    </div>
+    {% endfor %}
+</div>
+</section>
+{% endif %}
+
+{% if partners %}
+<aside aria-labelledby="partners-h">
+<h2 id="partners-h" class="h3 mt-5">Наши партнёры</h2>
+<div class="row g-3 text-center align-items-center">
+    {% for p in partners %}
+    <div class="col-6 col-md-2">
+        <a href="{{ p.website }}" target="_blank" rel="noopener" title="{{ p.name }}">
+            <img src="{{ p.logo.url }}" alt="Партнёр: {{ p.name }}" class="img-fluid border rounded p-2" style="max-height:90px" loading="lazy">
+        </a>
+    </div>
+    {% endfor %}
+</div>
+</aside>
+{% endif %}
+{% endblock %}

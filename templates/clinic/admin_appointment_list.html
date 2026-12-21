@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load tz_extras %}
+{% block title %}Управление записями{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-calendar-check"></i> Записи на приём</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Дата с</label>
+                <input type="date" name="date_from" class="form-control" value="{{ date_from|default:'' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Дата по</label>
+                <input type="date" name="date_to" class="form-control" value="{{ date_to|default:'' }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Пациент</label>
+                <select name="patient_id" class="form-select">
+                    <option value="">Все пациенты</option>
+                    {% for p in patients %}
+                    <option value="{{ p.pk }}" {% if selected_patient == p.pk|stringformat:"s" %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Врач</label>
+                <select name="doctor_id" class="form-select">
+                    <option value="">Все врачи</option>
+                    {% for d in doctors %}
+                    <option value="{{ d.pk }}" {% if selected_doctor == d.pk|stringformat:"s" %}selected{% endif %}>{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Применить фильтр</button>
+                <a href="{% url 'clinic:admin_appointments' %}" class="btn btn-outline-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if selected_doctor_obj %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Пациенты врача {{ selected_doctor_obj.get_full_name }} за выбранный период/дату</div>
+            <ul class="list-group list-group-flush">
+                {% for p in doctor_period_patients %}<li class="list-group-item">{{ p }}</li>
+                {% empty %}<li class="list-group-item text-muted">Нет записей.</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Все пациенты врача {{ selected_doctor_obj.get_full_name }}</div>
+            <ul class="list-group list-group-flush">
+                {% for p in doctor_all_patients %}<li class="list-group-item">{{ p }}</li>
+                {% empty %}<li class="list-group-item text-muted">Нет пациентов.</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if patient_doctor_costs %}
+<div class="card mb-4">
+    <div class="card-header">Стоимость посещений выбранного пациента за период (по врачам)</div>
+    <div class="card-body">
+        <table class="table table-sm">
+            <thead><tr><th>Врач</th><th>Общая стоимость</th></tr></thead>
+            <tbody>
+            {% for row in patient_doctor_costs %}
+            <tr>
+                <td>{{ row.doctor__user__last_name }} {{ row.doctor__user__first_name }}</td>
+                <td>{{ row.total|default:0 }} руб.</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot><tr><th>Итого</th><th>{{ patient_total }} руб.</th></tr></tfoot>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% for patient_name, appts in grouped.items %}
+<h2 class="h5 mt-4 text-primary"><i class="bi bi-person"></i> {{ patient_name }}</h2>
+<div class="table-responsive">
+    <table class="table table-sm table-hover">
+        <thead><tr><th>Дата/время</th><th>Врач</th><th>Услуги</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>
+        {% for appt in appts %}
+        <tr>
+            <td>{{ appt.appointment_date|date:"d/m/Y H:i" }}<br><small class="text-muted">создано {% dual_dt appt.created_at %}<br>изменено {% dual_dt appt.updated_at %}</small></td>
+            <td>{{ appt.doctor.get_full_name }}</td>
+            <td>{% for s in appt.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td>{{ appt.get_total_cost }} руб.</td>
+            <td><span class="badge bg-{% if appt.status == 'completed' %}success{% elif appt.status == 'cancelled' %}danger{% else %}info{% endif %}">{{ appt.get_status_display }}</span></td>
+            <td>
+                <a href="{% url 'clinic:appointment_edit' appt.pk %}" class="btn btn-xs btn-outline-secondary btn-sm">✏️</a>
+                <a href="{% url 'clinic:appointment_delete' appt.pk %}" class="btn btn-xs btn-outline-danger btn-sm">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% empty %}
+<div class="alert alert-info">Записей не найдено.</div>
+{% endfor %}
+{% endblock %}

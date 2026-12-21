@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<h1 class="h2">Контакты</h1>
+{% if company %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h4">{{ company.name }}</h2>
+        <p class="mb-1"><i class="bi bi-geo-alt"></i> {{ company.address }}</p>
+        <p class="mb-1"><i class="bi bi-telephone"></i> {{ company.phone }}</p>
+        <p class="mb-1"><i class="bi bi-envelope"></i> {{ company.email }}</p>
+        <p class="mb-0"><i class="bi bi-clock"></i> {{ company.working_hours }}</p>
+    </div>
+</div>
+{% endif %}
+<h2 class="h5 mb-3">Наши сотрудники</h2>
+<div class="row g-3">
+    {% for c in contacts %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                {% if c.photo %}
+                <img src="{{ c.photo.url }}" alt="{{ c.name }}" class="rounded-circle mb-3" width="110" height="110" style="object-fit:cover">
+                {% else %}
+                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:110px;height:110px">
+                    <i class="bi bi-person-circle" style="font-size:3.5rem;color:#aaa"></i>
+                </div>
+                {% endif %}
+                <h2 class="h6">{{ c.name }}</h2>
+                <p class="text-primary mb-1">{{ c.position }}</p>
+                {% if c.department %}<p class="small text-muted mb-1">{{ c.department.name }}</p>{% endif %}
+                {% if c.description %}<p class="small">{{ c.description }}</p>{% endif %}
+                {% if c.phone %}<p class="small mb-0"><i class="bi bi-telephone"></i> {{ c.phone }}</p>{% endif %}
+                {% if c.email %}<p class="small mb-0"><i class="bi bi-envelope"></i> {{ c.email }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Список сотрудников пока пуст.</p>
+    {% endfor %}
+</div>
+{% endblock %}

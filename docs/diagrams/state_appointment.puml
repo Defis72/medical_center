@@ -1,0 +1,30 @@
+@startuml state_appointment
+title Жизненный цикл сущности «Запись на приём» (Appointment.status)
+skinparam stateBackgroundColor #F4F8FF
+skinparam stateBorderColor #3B6FB6
+hide empty description
+
+[*] --> scheduled : создать запись\n[дата в будущем ∧ врач свободен]\n/ POST /appointment/create/
+
+state "Запланировано\n(scheduled)" as scheduled
+state "Завершено\n(completed)" as completed
+state "Отменено\n(cancelled)" as cancelled
+state "Не явился\n(no_show)" as no_show
+
+scheduled --> scheduled : перенести\n[новое время свободно]\n/ админ: edit
+scheduled --> cancelled : отменить\n/ клиент: POST …/cancel/\n/ админ: status=cancelled
+scheduled --> completed : приём состоялся\n/ админ: status=completed
+scheduled --> no_show : пациент не пришёл\n[время приёма прошло]\n/ админ: status=no_show
+
+completed --> [*] : архив
+cancelled --> [*] : архив
+no_show --> [*] : архив
+
+scheduled --> [*] : удалить\n/ админ: POST …/delete/
+note right of completed
+  Конечные состояния:
+  переходы из completed,
+  cancelled, no_show
+  запрещены (см. BUG-01, BUG-02)
+end note
+@enduml

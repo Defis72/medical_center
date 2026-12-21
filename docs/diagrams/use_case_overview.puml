@@ -1,0 +1,53 @@
+@startuml use_case_overview
+title Медицинский центр «Здоровье» — диаграмма вариантов использования
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecaseBackgroundColor #F4F8FF
+skinparam usecaseBorderColor #3B6FB6
+
+actor "Гость" as Guest
+actor "Клиент\n(пациент)" as Client
+actor "Врач" as Doctor
+actor "Администратор" as Admin
+actor "OpenWeatherMap" as OWM <<external>>
+actor "ExchangeRate-API" as XR <<external>>
+
+rectangle "Система: Медицинский центр" {
+  usecase "UC-1 Просмотреть каталог услуг\n(поиск, фильтр, сортировка)" as UC1
+  usecase "Просмотреть врачей\nи информационные страницы" as UCinfo
+  usecase "Зарегистрироваться" as UCreg
+  usecase "Войти в систему" as UClogin
+  usecase "UC-2 Записаться на приём" as UC2
+  usecase "UC-3 Отменить запись" as UC3
+  usecase "UC-4 Купить услуги\n(корзина, промокод, оплата)" as UC4
+  usecase "Оставить отзыв" as UCrev
+  usecase "UC-5 Просмотреть кабинет врача\n(расписание, пациенты)" as UC5
+  usecase "UC-6 Управлять записями\n(изменить статус, удалить)" as UC6
+  usecase "UC-7 Просмотреть статистику\nи отчёты" as UC7
+  usecase "UC-8 Узнать погоду\nи курсы валют" as UC8
+}
+
+Guest <|-- Client
+Guest --> UC1
+Guest --> UCinfo
+Guest --> UCreg
+Client --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UCrev
+Client --> UC8
+Doctor --> UC5
+Doctor --> UC8
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+
+UC2 ..> UClogin : <<include>>
+UC3 ..> UClogin : <<include>>
+UC4 ..> UClogin : <<include>>
+UC5 ..> UClogin : <<include>>
+UC6 ..> UClogin : <<include>>
+UC7 ..> UClogin : <<include>>
+UC8 --> OWM
+UC8 --> XR
+@enduml

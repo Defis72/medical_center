@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Статистика{% endblock %}
+{% block extra_css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-bar-chart"></i> Статистика</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card text-center p-3"><h2 class="text-primary">{{ total_appointments }}</h2><p class="text-muted mb-0">Всего записей</p></div></div>
+    <div class="col-md-4"><div class="card text-center p-3"><h2 class="text-success">{{ total_patients }}</h2><p class="text-muted mb-0">Клиентов</p></div></div>
+    <div class="col-md-4"><div class="card text-center p-3"><h2 class="text-info">{{ total_doctors }}</h2><p class="text-muted mb-0">Активных врачей</p></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h5">Сумма продаж (состоявшиеся приёмы)</h2>
+            {% if sales_stats %}
+            <table class="table table-sm mb-0">
+                <tr><td>Количество продаж</td><td>{{ sales_stats.count }}</td></tr>
+                <tr><td>Общая сумма</td><td>{{ sales_stats.total }} руб.</td></tr>
+                <tr><td>Среднее</td><td>{{ sales_stats.mean }} руб.</td></tr>
+                <tr><td>Медиана</td><td>{{ sales_stats.median }} руб.</td></tr>
+                <tr><td>Мода</td><td>{{ sales_stats.mode }}</td></tr>
+            </table>
+            {% else %}<p class="text-muted mb-0">Нет данных.</p>{% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h5">Возраст клиентов</h2>
+            {% if age_stats %}
+            <table class="table table-sm mb-0">
+                <tr><td>Средний возраст</td><td>{{ age_stats.mean }}</td></tr>
+                <tr><td>Медиана</td><td>{{ age_stats.median }}</td></tr>
+                <tr><td>Минимум / максимум</td><td>{{ age_stats.min }} / {{ age_stats.max }}</td></tr>
+            </table>
+            {% else %}<p class="text-muted mb-0">Нет данных.</p>{% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h5">Категории услуг</h2>
+            <p class="mb-1">Самая популярная: <strong>{{ most_popular.name|default:"—" }}</strong>{% if most_popular %} ({{ most_popular.orders }} заказов){% endif %}</p>
+            <p>Приносит наибольшую прибыль: <strong>{{ most_profitable.name|default:"—" }}</strong>{% if most_profitable %} ({{ most_profitable.revenue }} руб.){% endif %}</p>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Категория</th><th>Заказов услуг</th><th>Выручка, руб.</th></tr></thead>
+                {% for c in categories %}<tr><td>{{ c.name }}</td><td>{{ c.orders }}</td><td>{{ c.revenue|default:0 }}</td></tr>{% endfor %}
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h2 class="h5">Клиенты по алфавиту и сумма оплаченных услуг</h2>
+            <div style="max-height:300px;overflow:auto">
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Клиент</th><th>Визитов</th><th>Сумма, руб.</th></tr></thead>
+                {% for c in clients %}<tr><td>{{ c }}</td><td>{{ c.visits }}</td><td>{{ c.total|default:0 }}</td></tr>{% endfor %}
+            </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6"><div class="card p-3"><h2 class="h5">Статусы записей</h2><canvas id="statusChart"></canvas></div></div>
+    <div class="col-md-6"><div class="card p-3"><h2 class="h5">Выручка по врачам (руб.)</h2><canvas id="revenueChart"></canvas></div></div>
+    <div class="col-md-6"><div class="card p-3"><h2 class="h5">Выручка по категориям услуг (руб.)</h2><canvas id="categoryChart"></canvas></div></div>
+    <div class="col-md-6"><div class="card p-3"><h2 class="h5">Записи по месяцам (динамика)</h2><canvas id="monthlyChart"></canvas></div></div>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block extra_js %}
+<script>
+    const D = JSON.parse(document.getElementById('chart-data').textContent);
+    const palette = ['#0d6efd', '#198754', '#dc3545', '#ffc107', '#6f42c1', '#20c997'];
+    new Chart(document.getElementById('statusChart'), {
+        type: 'bar',
+        data: {labels: D.status.labels, datasets: [{label: 'Записей', data: D.status.values, backgroundColor: palette}]},
+        options: {plugins: {legend: {display: false}}}
+    });
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'bar',
+        data: {labels: D.doctors.labels, datasets: [{label: 'Выручка, руб.', data: D.doctors.values, backgroundColor: '#0d6efd'}]},
+        options: {indexAxis: 'y'}
+    });
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'doughnut',
+        data: {labels: D.categories.labels, datasets: [{data: D.categories.values, backgroundColor: palette}]}
+    });
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'line',
+        data: {labels: D.monthly.labels, datasets: [{label: 'Записей', data: D.monthly.values, borderColor: '#198754', tension: .25, fill: false}]}
+    });
+</script>
+{% endblock %}

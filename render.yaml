@@ -1,0 +1,39 @@
+# Blueprint для Render.com: New + -> Blueprint -> выбрать репозиторий
+databases:
+  - name: medical-center-db
+    plan: free
+    databaseName: medical_center
+    user: medical_center
+
+services:
+  - type: web
+    name: medical-center
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: python manage.py load_data && gunicorn medical_center.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medical-center-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: USE_HTTPS
+        value: "True"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: LOAD_DEMO_DATA
+        value: "1"
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: admin@example.com
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false          # задайте пароль в панели Render
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: EXCHANGERATE_API_KEY
+        sync: false

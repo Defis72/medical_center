@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Медицинский центр — ЛР4" tests="72" time="1.217">
+  <testsuite name="Гость получает отказ JSON" id="e346b61d-2139-45ef-bd8b-63d6fff534bb" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="HTTP 401" time="0.011" classname="Json"/>
+    <testcase name="Контракт ошибки" time="0.011" classname="Json"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /cabinet/" id="84dd3302-79c4-4c95-9293-ca6596c7b3ef" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 302" time="0.001" classname="UrlCabinet"/>
+    <testcase name="Переход" time="0.001" classname="UrlCabinet"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /doctor/cabinet/" id="88760838-285b-4261-bffc-5304dcd36e61" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 302" time="0.001" classname="UrlDoctorCabinet"/>
+    <testcase name="Переход" time="0.001" classname="UrlDoctorCabinet"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /admin-panel/appointments/" id="cb2f5d10-9df3-47d7-b96a-45835b8a5b5f" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 302" time="0.001" classname="UrlAdminPanelAppointments"/>
+    <testcase name="Переход" time="0.001" classname="UrlAdminPanelAppointments"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /admin-panel/statistics/" id="33143779-f0f8-46fb-b0d4-9a7b156353bf" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 302" time="0.001" classname="UrlAdminPanelStatistics"/>
+    <testcase name="Переход" time="0.001" classname="UrlAdminPanelStatistics"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /api/weather/" id="73159c31-787b-4474-aa25-df1ba9b9752d" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 302" time="0.001" classname="UrlApiWeather"/>
+    <testcase name="Переход" time="0.001" classname="UrlApiWeather"/>
+  </testsuite>
+  <testsuite name="Прямой URL без входа /api/exchange/" id="1ed81926-c625-426f-85d6-8889b1055b1a" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.000">
+    <testcase name="HTTP 302" time="0.000" classname="UrlApiExchange"/>
+    <testcase name="Переход" time="0.000" classname="UrlApiExchange"/>
+  </testsuite>
+  <testsuite name="Неизвестная ручка API" id="aba5a732-33e2-486b-986d-786e9b27f466" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 404" time="0.001" classname="Api"/>
+    <testcase name="Нет внутренних сведений" time="0.001" classname="Api"/>
+  </testsuite>
+  <testsuite name="Главная" id="f5ada8c7-e90c-45ca-acea-b11aa8b99754" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 200" time="0.009" classname="4"/>
+    <testcase name="Содержимое" time="0.009" classname="4"/>
+  </testsuite>
+  <testsuite name="Каталог, фильтр и поиск" id="2d2a9265-22b3-43b8-9712-5117a64278e9" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Найдена услуга стенда" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Перевернутый диапазон" id="24dada38-0939-46ae-a32f-a7295a0ee24b" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="HTTP 200" time="0.011" classname="4"/>
+    <testcase name="Содержимое" time="0.011" classname="4"/>
+  </testsuite>
+  <testsuite name="Карточка услуги" id="3b3ed689-09d2-4f45-bffe-d8df2c73e1b8" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="4"/>
+    <testcase name="Содержимое" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Несуществующая услуга" id="8dd1ad72-0f9a-4265-a7f3-856bfb483764" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 404" time="0.001" classname="4"/>
+  </testsuite>
+  <testsuite name="Список врачей" id="9a28df2f-ac79-44d7-8cef-93b41628def0" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Карточка врача" id="141c7da2-aff8-4dea-97b0-cc0ab4d7bfb2" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Промокоды" id="cf7e258c-2e54-4791-b822-794a9208a559" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 200" time="0.001" classname="4"/>
+    <testcase name="Содержимое" time="0.001" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма регистрации" id="2713cdb7-cf24-468f-8ed0-78fdc6cb891e" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="CSRF cookie получена" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Регистрация с несовпадающими паролями" id="0fd9296b-77a6-4255-88da-c889dae851af" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Регистрация" id="34218484-86b6-481c-869b-a1bf67ec4a1f" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.194">
+    <testcase name="HTTP 302" time="0.194" classname="4"/>
+    <testcase name="CSRF cookie получена" time="0.194" classname="4"/>
+  </testsuite>
+  <testsuite name="Завершить сессию" id="b60d3649-7977-4b8e-bf25-ff21871c8563" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма входа" id="5e4ecbfb-0357-4744-a7c3-22c9fe03a00f" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="4"/>
+    <testcase name="CSRF cookie получена" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Вход с неверным паролем" id="42c2dd10-268f-46cd-bcc8-441d8a9dc68b" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.188">
+    <testcase name="HTTP 200" time="0.188" classname="4"/>
+    <testcase name="Сессия не выдана" time="0.188" classname="4"/>
+  </testsuite>
+  <testsuite name="Открыть форму входа username" id="4d1ff542-ca9f-4073-8a18-128909993db7" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="Username"/>
+    <testcase name="CSRF cookie получена" time="0.002" classname="Username"/>
+  </testsuite>
+  <testsuite name="Войти как username" id="577c8d98-7685-4307-b0c8-a40a645c4494" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.198">
+    <testcase name="HTTP 302" time="0.198" classname="Username"/>
+    <testcase name="CSRF cookie получена" time="0.198" classname="Username"/>
+    <testcase name="Создана сессия" time="0.198" classname="Username"/>
+  </testsuite>
+  <testsuite name="Услуги в сессии" id="7e49537d-45d7-485a-baa2-6ad6ad7db506" timestamp="2026-11-30T15:12:35.800Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Количество совпало" time="0.003" classname="4"/>
+    <testcase name="Поля и значения услуги" time="0.003" classname="4"/>
+    <testcase name="Скрытая услуга исключена" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Личный кабинет" id="4feabe4b-3b70-4966-b8ad-e36979b7ca04" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="4"/>
+    <testcase name="Содержимое" time="0.005" classname="4"/>
+  </testsuite>
+  <testsuite name="Профиль" id="c1885d1e-2e78-49ed-b818-5d71704c943b" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="HTTP 200" time="0.010" classname="4"/>
+    <testcase name="Содержимое" time="0.010" classname="4"/>
+  </testsuite>
+  <testsuite name="Погода — демо" id="e6297c55-83b1-48d5-be63-fd6323f805e1" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Курсы — демо" id="eb689314-b2ba-45b9-bd83-9a8c21a4643b" timestamp="2026-11-30T15:12:35.800Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма записи" id="5b5ce534-1828-461e-84f5-60041589875e" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200" time="0.015" classname="4"/>
+    <testcase name="Содержимое" time="0.015" classname="4"/>
+  </testsuite>
+  <testsuite name="Запись в прошлом" id="53e06c01-8cea-44b6-9b48-3a6169f98350" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 200" time="0.016" classname="4"/>
+    <testcase name="Содержимое" time="0.016" classname="4"/>
+  </testsuite>
+  <testsuite name="Запись на приём" id="7dcb7938-7ab6-4c10-bf0e-83e272410668" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 302" time="0.005" classname="4"/>
+    <testcase name="Переход" time="0.005" classname="4"/>
+  </testsuite>
+  <testsuite name="Чужая запись не отменяется" id="58d9f064-851a-4994-8ee8-32fa8076edff" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Своя запись отменяется" id="1394cb66-d5c5-410b-930d-d5d2af1f81b1" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 302" time="0.002" classname="4"/>
+    <testcase name="Переход" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Неадмину нельзя открыть статистику" id="ff9ddd0e-81ee-4f3e-a674-a7bc9873463c" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 403" time="0.001" classname="4"/>
+  </testsuite>
+  <testsuite name="Корзина" id="8669598a-bec3-47ad-b789-8e01106b34ae" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Добавить активную услугу" id="ca909de6-c29a-45e0-95e8-ffb71729e03a" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 302" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Отклонить неактивную услугу" id="caa73f6f-08ad-4afe-b930-b8861d2ba252" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Уменьшить количество" id="43170d19-c659-4a04-83f5-1e1f081877a4" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 302" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Чужая позиция не меняется" id="c43e1b17-d9c6-4ab5-b762-b4401c30690a" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 404" time="0.001" classname="4"/>
+  </testsuite>
+  <testsuite name="Удалить позицию" id="c808155e-4173-43ec-a94c-9d34b624413b" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Добавить перед оплатой" id="94f437e4-7c54-4502-9cd3-4a84d8ef0886" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Применить промокод в нижнем регистре" id="bce39152-e641-4429-89a3-4a709564da79" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Оплата со скидкой" id="42a5a69f-da77-4d8c-a8f0-e88e43a2d69a" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Содержимое" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Отклонить неверную карту" id="f99e4d9e-94af-41ee-9bf3-764ee3a55d43" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="4"/>
+    <testcase name="Содержимое" time="0.005" classname="4"/>
+  </testsuite>
+  <testsuite name="Успешная оплата" id="25ffa3de-0056-4ec0-b2ac-1af3f80531da" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 302" time="0.006" classname="4"/>
+    <testcase name="Выдан новый заказ" time="0.006" classname="4"/>
+  </testsuite>
+  <testsuite name="Заказ виден владельцу" id="d90d8af1-47d5-4a53-838f-1e613a3ab531" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Содержимое" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Пустая корзина после оплаты" id="f68eed9e-b4de-4de6-8492-ad72f397c354" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Содержимое" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Отзывы" id="76a440a3-fa34-44a5-948a-e7a05566df61" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма отзыва" id="963f1448-6865-4caf-8e79-76fbfd759585" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="4"/>
+    <testcase name="Содержимое" time="0.005" classname="4"/>
+  </testsuite>
+  <testsuite name="Короткий отзыв" id="84131834-7b7e-41af-a1be-80cfb7f90897" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="4"/>
+    <testcase name="Содержимое" time="0.005" classname="4"/>
+  </testsuite>
+  <testsuite name="Отправить отзыв" id="35cfe09c-ca2b-43bb-8ba2-e3719e466405" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+    <testcase name="Переход" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Отзыв скрыт до проверки" id="dc108226-ed69-4916-9535-287d72f1707a" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Текст скрыт" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Завершить сессию" id="a8f78776-2362-4c31-80c0-3b126b014b16" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Открыть форму входа doctor_username" id="e337930a-1405-4144-aab7-9c3a11b0fc82" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="DoctorUsername"/>
+    <testcase name="CSRF cookie получена" time="0.003" classname="DoctorUsername"/>
+  </testsuite>
+  <testsuite name="Войти как doctor_username" id="ea710d97-ba68-426f-ae55-e84f31986a75" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.195">
+    <testcase name="HTTP 302" time="0.195" classname="DoctorUsername"/>
+    <testcase name="CSRF cookie получена" time="0.195" classname="DoctorUsername"/>
+    <testcase name="Создана сессия" time="0.195" classname="DoctorUsername"/>
+  </testsuite>
+  <testsuite name="Кабинет врача" id="a8a3eaa2-9f52-4602-9e37-441ea7266985" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 200" time="0.006" classname="4"/>
+    <testcase name="Содержимое" time="0.006" classname="4"/>
+  </testsuite>
+  <testsuite name="Карта своего пациента" id="0a7dc78d-4530-47df-81d5-8b1ff5d69183" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Содержимое" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Чужой заказ запрещён" id="95a3514f-2458-4f91-9e5c-060a3c05c95e" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 403" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Завершить сессию" id="da08fd28-385b-43df-8b73-2f16e7494b3b" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Открыть форму входа admin_username" id="374d6c0d-1ea6-4a9d-87dc-c7f2b4cf23d9" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 200" time="0.002" classname="AdminUsername"/>
+    <testcase name="CSRF cookie получена" time="0.002" classname="AdminUsername"/>
+  </testsuite>
+  <testsuite name="Войти как admin_username" id="248eecf3-0408-4311-a70a-5775db5fea43" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.191">
+    <testcase name="HTTP 302" time="0.191" classname="AdminUsername"/>
+    <testcase name="CSRF cookie получена" time="0.191" classname="AdminUsername"/>
+    <testcase name="Создана сессия" time="0.191" classname="AdminUsername"/>
+  </testsuite>
+  <testsuite name="Администратор видит заказ" id="0831bcd7-fb36-43bd-a24f-d573fadc8b71" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Список записей" id="0389ed83-0a05-40bf-8fbc-aa615f5098a4" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="4"/>
+    <testcase name="Содержимое" time="0.004" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма управления записью" id="eb496401-8bca-4271-93e7-820e19c01de3" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 200" time="0.008" classname="4"/>
+    <testcase name="Содержимое" time="0.008" classname="4"/>
+  </testsuite>
+  <testsuite name="Перенос администратором" id="4033c8bb-e0ca-4d4a-aca0-de82b8c189ca" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+    <testcase name="Переход" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Завершение администратором" id="5d2ca3ed-6fd8-43f8-b0b1-b1a124276593" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 302" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Статистика после завершения" id="fe6f55e0-537f-4876-ba5b-3a1d899beab4" timestamp="2026-11-30T15:12:35.800Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="HTTP 200" time="0.007" classname="4"/>
+    <testcase name="Содержимое" time="0.007" classname="4"/>
+  </testsuite>
+  <testsuite name="Форма удаления" id="b4703771-3f2a-40b9-8eb3-605c957709e7" timestamp="2026-11-30T15:12:35.800Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="4"/>
+    <testcase name="Содержимое" time="0.003" classname="4"/>
+  </testsuite>
+  <testsuite name="Удаление администратором" id="a55de832-218c-4460-bdb6-8c0ecd17fe43" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 302" time="0.002" classname="4"/>
+  </testsuite>
+  <testsuite name="Удалённая запись недоступна" id="62f78836-eef5-4180-be76-4f638c710fed" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="HTTP 404" time="0.001" classname="4"/>
+  </testsuite>
+  <testsuite name="Завершить сессию" id="05d9020a-3534-4c57-b8bc-f5113b3936ae" timestamp="2026-11-30T15:12:35.800Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 302" time="0.002" classname="4"/>
+  </testsuite>
+</testsuites>

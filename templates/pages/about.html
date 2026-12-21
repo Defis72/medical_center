@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load tz_extras %}
+{% block title %}О нас{% endblock %}
+{% block content %}
+<h1 class="h2">О нас</h1>
+{% if company %}
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="d-flex align-items-center mb-3">
+            {% if company.logo %}<img src="{{ company.logo.url }}" alt="Логотип" height="70" class="me-3">{% endif %}
+            <h2 class="h3 mb-0">{{ company.name }}</h2>
+        </div>
+        {% if company.description %}<p>{{ company.description }}</p>{% endif %}
+        <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item"><i class="bi bi-geo-alt"></i> {{ company.address }}</li>
+            <li class="list-group-item"><i class="bi bi-telephone"></i> {{ company.phone }}</li>
+            <li class="list-group-item"><i class="bi bi-envelope"></i> {{ company.email }}</li>
+            <li class="list-group-item"><i class="bi bi-clock"></i> {{ company.working_hours }}</li>
+        </ul>
+        {% if company.history_items %}
+        <h2 id="history" class="h5">История по годам</h2>
+        <ul class="list-unstyled">
+            {% for year, text in company.history_items %}
+            <li class="mb-1"><span class="badge bg-primary me-2">{{ year }}</span>{{ text }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <h2 class="h5">Видео</h2>
+        {% if company.video %}
+        <video controls preload="metadata" class="w-100 mb-3" style="max-height:360px">
+            <source src="{{ company.video.url }}" type="video/mp4">Ваш браузер не поддерживает видео.
+        </video>
+        {% elif company.video_embed_url %}
+        <div class="ratio ratio-16x9 mb-3"><iframe src="{{ company.video_embed_url }}" allowfullscreen></iframe></div>
+        {% elif company.video_url %}
+        <p><a href="{{ company.video_url }}" target="_blank" rel="noopener">Смотреть видео о центре</a></p>
+        {% endif %}
+    </div>
+    <div class="col-md-4">
+        {% if company.requisites %}
+        <div class="card">
+            <div class="card-header">Реквизиты</div>
+            <div class="card-body small">{{ company.requisites|linebreaksbr }}</div>
+        </div>
+        {% endif %}
+        {% if company.certificate %}
+        <div class="card mt-3">
+            <div class="card-header">Сертификат</div>
+            <div class="card-body small">{{ company.certificate|linebreaksbr }}</div>
+        </div>
+        {% endif %}
+        <p class="small text-muted mt-3">Информация обновлена: {% dual_dt company.updated_at %}</p>
+    </div>
+</div>
+{% else %}
+<p>Информация о компании пока не добавлена.</p>
+{% endif %}
+{% endblock %}

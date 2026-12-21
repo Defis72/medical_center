@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor.get_full_name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'clinic:doctor_list' %}">Врачи</a></li>
+        <li class="breadcrumb-item active">{{ doctor.get_full_name }}</li>
+    </ol>
+</nav>
+<div class="row">
+    <div class="col-md-4 text-center">
+        {% if doctor.photo %}
+        <img src="{{ doctor.photo.url }}" alt="Фото: {{ doctor.get_full_name }}" loading="lazy" class="rounded-circle mb-3" width="160" height="160" style="object-fit:cover">
+        {% else %}
+        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:160px;height:160px">
+            <i class="bi bi-person-circle" style="font-size:4rem;color:#aaa"></i>
+        </div>
+        {% endif %}
+        <h1 class="h3">{{ doctor.get_full_name }}</h1>
+        <p class="text-muted">{{ doctor.department.name }}</p>
+        {% for spec in doctor.specializations.all %}
+        <span class="badge bg-primary me-1">{{ spec.name }}</span>
+        {% endfor %}
+        <hr>
+        <p><strong>Стаж:</strong> {{ doctor.experience_years }} лет</p>
+        <p><strong>Категория:</strong> {{ doctor.get_category_display }}</p>
+        {% if doctor.phone %}<p><i class="bi bi-telephone"></i> {{ doctor.phone }}</p>{% endif %}
+        {% if doctor.email %}<p><i class="bi bi-envelope"></i> {{ doctor.email }}</p>{% endif %}
+        {% if user.is_authenticated %}
+        <a href="{% url 'clinic:appointment_create' %}" class="btn btn-primary w-100 mt-2">Записаться к врачу</a>
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        {% if doctor.bio %}
+        <h2 class="h5">О враче</h2>
+        <p>{{ doctor.bio }}</p>
+        {% endif %}
+
+        {% if schedules %}
+        <h2 class="h5">Расписание</h2>
+        <table class="table table-sm">
+            <thead><tr><th>День</th><th>Время</th><th>Кабинет</th></tr></thead>
+            <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.get_weekday_display }}</td>
+                <td>{{ s.start_time|time:"H:i" }} — {{ s.end_time|time:"H:i" }}</td>
+                <td>{{ s.cabinet }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        {% if reviews %}
+        <h2 class="h5">Отзывы</h2>
+        {% for review in reviews %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <div>{% for i in "12345" %}{% if forloop.counter <= review.rating %}⭐{% endif %}{% endfor %}</div>
+                <p>{{ review.text }}</p>
+                <small class="text-muted">{{ review.author.username }} — {{ review.created_at|date:"d/m/Y" }}</small>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

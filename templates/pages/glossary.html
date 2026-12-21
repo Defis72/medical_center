@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Словарь терминов{% endblock %}
+{% block content %}
+<h1 class="h2">Словарь терминов и часто задаваемые вопросы</h1>
+<div class="accordion" id="glossaryAccordion">
+    {% for term in terms %}
+    <div class="accordion-item">
+        <h2 class="accordion-header fs-6 mb-0">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#term{{ term.pk }}" aria-expanded="false" aria-controls="term{{ term.pk }}">
+                {{ term.term }}
+                <small class="text-muted ms-3">добавлено <time datetime="{{ term.created_at|date:'Y-m-d' }}">{{ term.created_at|date:"d/m/Y" }}</time></small>
+            </button>
+        </h2>
+        <div id="term{{ term.pk }}" class="accordion-collapse collapse" data-bs-parent="#glossaryAccordion">
+            <div class="accordion-body">{{ term.definition }}</div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Словарь пока пуст.</p>
+    {% endfor %}
+</div>
+{% endblock %}

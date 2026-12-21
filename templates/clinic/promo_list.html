@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Акции и промокоды{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-gift"></i> Акции и промокоды</h1>
+
+<h2 class="h5 mt-4 text-success">Действующие</h2>
+<div class="row g-3">
+    {% for promo in active %}
+    <div class="col-md-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <h2 class="text-success fw-bold">{{ promo.discount_percent }}%</h2>
+                <h2 class="h5">{{ promo.code }}</h2>
+                {% if promo.description %}<p class="text-muted">{{ promo.description }}</p>{% endif %}
+                <p class="small mb-1">Действует: {{ promo.valid_from|date:"d/m/Y" }} — {{ promo.valid_to|date:"d/m/Y" }}</p>
+                <span class="badge bg-success">Активен</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">Нет действующих промокодов.</div>
+    {% endfor %}
+</div>
+
+<h2 class="h5 mt-5 text-secondary">Архив</h2>
+<div class="row g-3">
+    {% for promo in archive %}
+    <div class="col-md-4">
+        <div class="card h-100 border-secondary bg-light">
+            <div class="card-body text-center text-muted">
+                <h2 class="fw-bold">{{ promo.discount_percent }}%</h2>
+                <h2 class="h5">{{ promo.code }}</h2>
+                {% if promo.description %}<p>{{ promo.description }}</p>{% endif %}
+                <p class="small mb-1">Действовал: {{ promo.valid_from|date:"d/m/Y" }} — {{ promo.valid_to|date:"d/m/Y" }}</p>
+                <span class="badge bg-secondary">В архиве</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-light border">Архив пуст.</div>
+    {% endfor %}
+</div>
+{% endblock %}

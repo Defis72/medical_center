@@ -1,0 +1,243 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Медицинский центр{% endblock %} | МЦ «Здоровье»</title>
+    <meta name="description" content="{% block meta_description %}Медицинский центр «Здоровье» в Минске: приём врачей, диагностика, анализы, онлайн-запись и оплата услуг.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}медицинский центр, врач, запись на приём, диагностика, анализы, Минск{% endblock %}">
+    <meta name="author" content="Медицинский центр «Здоровье»">
+    <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'img/favicon-32.png' %}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+    <!-- Open Graph / Twitter: как ссылка выглядит в соцсетях и мессенджерах -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Медицинский центр «Здоровье»">
+    <meta property="og:title" content="{% block og_title %}Медицинский центр «Здоровье»{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Приём врачей, диагностика и онлайн-запись.{% endblock %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Микроданные schema.org (JSON-LD) для поисковых систем -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "name": "{{ company.name|default:'Медицинский центр «Здоровье»'|escapejs }}",
+        "url": "{{ request.scheme }}://{{ request.get_host }}/",
+        "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-image.png' %}",
+        "telephone": "{{ company.phone|default:'+375 (17) 123-45-67'|escapejs }}",
+        "email": "{{ company.email|default:'info@zdorovie.by'|escapejs }}",
+        "openingHours": "Mo-Fr 08:00-20:00, Sa 09:00-15:00",
+        "medicalSpecialty": ["Therapeutic", "Surgical", "Neurologic", "Cardiovascular"],
+        "address": {"@type": "PostalAddress", "streetAddress": "ул. Ленина, 1", "addressLocality": "Минск", "addressCountry": "BY"}
+    }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar-brand { font-weight: bold; color: #0d6efd !important; }
+        .footer { background: #343a40; color: #adb5bd; padding: 30px 0; margin-top: 60px; }
+        .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        .clock-widget { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">Перейти к содержимому</a>
+<header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Основная навигация">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'clinic:home' %}">
+            {% if company and company.logo %}
+            <img src="{{ company.logo.url }}" alt="Логотип «{{ company.name }}»" height="40" class="bg-white rounded px-2 py-1 me-2">
+            {% else %}
+            <i class="bi bi-heart-pulse me-1"></i> МЦ Здоровье
+            {% endif %}
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'clinic:service_list' %}">Услуги</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'clinic:doctor_list' %}">Врачи</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'clinic:promo_list' %}">Акции</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'clinic:reviews' %}">Отзывы</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">О центре</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'pages:about' %}">О нас</a></li>
+                        <li><a class="dropdown-item" href="{% url 'pages:news' %}">Новости</a></li>
+                        <li><a class="dropdown-item" href="{% url 'pages:contacts' %}">Контакты</a></li>
+                        <li><a class="dropdown-item" href="{% url 'pages:vacancies' %}">Вакансии</a></li>
+                        <li><a class="dropdown-item" href="{% url 'pages:glossary' %}">Глоссарий</a></li>
+                    </ul>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">API</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'clinic:weather' %}">Погода</a></li>
+                        <li><a class="dropdown-item" href="{% url 'clinic:exchange' %}">Курс валют</a></li>
+                        <li><a class="dropdown-item" href="{% url 'clinic:api_services' %}">JSON: услуги</a></li>
+                    </ul>
+                </li>
+                {% endif %}
+                {% if user.is_superuser %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-warning" href="#" data-bs-toggle="dropdown">Администратор</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'clinic:admin_appointments' %}">Записи</a></li>
+                        <li><a class="dropdown-item" href="{% url 'clinic:statistics' %}">Статистика</a></li>
+                        <li><a class="dropdown-item" href="{% url 'admin:index' %}">Панель Django Admin</a></li>
+                    </ul>
+                </li>
+                {% elif user.is_authenticated %}
+                {% if is_doctor %}
+                <li class="nav-item"><a class="nav-link text-warning" href="{% url 'clinic:doctor_cabinet' %}">Мой кабинет (врач)</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'clinic:client_cabinet' %}">Мой кабинет</a></li>
+                {% endif %}
+                {% endif %}
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                {% if user.is_authenticated %}
+                <a href="{% url 'clinic:cart' %}" class="btn btn-sm btn-warning position-relative" title="Корзина">
+                    <i class="bi bi-cart3"></i> Корзина
+                    {% if cart_count %}<span class="badge bg-danger ms-1">{{ cart_count }}</span>{% endif %}
+                </a>
+                {% endif %}
+                <div class="clock-widget">
+                    <i class="bi bi-clock"></i> <span id="clock">--:--:--</span>
+                    <small class="ms-1">(<span id="clock-tz">{{ user_tz|default:"авто" }}</span>)</small>
+                </div>
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-person"></i> {{ user.get_full_name|default:user.username }}
+                </a>
+                <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-light">Выйти</button>
+                </form>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-outline-light">Войти</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-light">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+</header>
+
+<main id="main" class="container my-4">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <section class="col-md-4" aria-labelledby="f-about">
+                <h2 class="h6 text-white" id="f-about">МЦ Здоровье</h2>
+                <p>Современная медицина — доступно каждому.</p>
+            </section>
+            <nav class="col-md-4" aria-labelledby="f-nav">
+                <h2 class="h6 text-white" id="f-nav">Навигация</h2>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'clinic:service_list' %}" class="text-muted">Услуги</a></li>
+                    <li><a href="{% url 'clinic:doctor_list' %}" class="text-muted">Врачи</a></li>
+                    <li><a href="{% url 'pages:contacts' %}" class="text-muted">Контакты</a></li>
+                    <li><a href="{% url 'pages:privacy' %}" class="text-muted">Политика конфиденциальности</a></li>
+                    <li><a href="{% url 'clinic:html_demo' %}" class="text-muted">Справочник HTML-элементов</a></li>
+                    <li><a href="{% url 'clinic:async_demo' %}" class="text-muted">Async-демо</a></li>
+                </ul>
+            </nav>
+            <section class="col-md-4" aria-labelledby="f-contacts">
+                <h2 class="h6 text-white" id="f-contacts">Контакты</h2>
+                <address>
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i> г. Минск, ул. Ленина, 1<br>
+                    <i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+375171234567" class="text-muted">+375 (17) 123-45-67</a><br>
+                    <i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:info@zdorovie.by" class="text-muted">info@zdorovie.by</a>
+                </address>
+            </section>
+        </div>
+        <p class="mb-0 mt-3"><small>&copy; <time datetime="{% now 'Y' %}">{% now 'Y' %}</time> Медицинский центр «Здоровье». Все права защищены.</small></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Часы: часовой пояс пользователя из профиля, а для гостя — часовой пояс браузера. Формат DD/MM/YYYY
+    const PROFILE_TZ = '{{ user_tz }}';
+    const TZ = PROFILE_TZ || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Minsk';
+    if (!PROFILE_TZ) { document.getElementById('clock-tz').textContent = TZ; }
+    function updateClock() {
+        try {
+            const opts = {timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit',
+                          day: '2-digit', month: '2-digit', year: 'numeric', hour12: false};
+            const p = {};
+            new Intl.DateTimeFormat('ru-RU', opts).formatToParts(new Date())
+                .forEach(({type, value}) => p[type] = value);
+            document.getElementById('clock').textContent =
+                `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}:${p.second}`;
+        } catch (e) {
+            document.getElementById('clock').textContent = new Date().toLocaleTimeString('ru-RU');
+        }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Клиентская валидация: маска телефона +375 (XX) XXX-XX-XX
+    document.querySelectorAll('[data-phone-mask]').forEach(function (input) {
+        input.addEventListener('input', function () {
+            let d = input.value.replace(/\D/g, '');
+            if (d.startsWith('375')) d = d.slice(3);
+            d = d.slice(0, 9);
+            let out = '+375';
+            if (d.length > 0) out += ' (' + d.slice(0, 2);
+            if (d.length >= 2) out += ')';
+            if (d.length > 2) out += ' ' + d.slice(2, 5);
+            if (d.length > 5) out += '-' + d.slice(5, 7);
+            if (d.length > 7) out += '-' + d.slice(7, 9);
+            input.value = d.length ? out : '';
+        });
+    });
+    // Клиентская валидация: маски номера карты и срока действия
+    document.querySelectorAll('[data-card-mask]').forEach(function (input) {
+        input.addEventListener('input', function () {
+            input.value = input.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+        });
+    });
+    document.querySelectorAll('[data-expiry-mask]').forEach(function (input) {
+        input.addEventListener('input', function () {
+            let d = input.value.replace(/\D/g, '').slice(0, 4);
+            input.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+        });
+    });
+    // Клиентская валидация: совпадение паролей
+    document.querySelectorAll('[data-match]').forEach(function (input) {
+        const other = document.getElementById(input.dataset.match);
+        const check = function () {
+            input.setCustomValidity(other && input.value !== other.value ? 'Пароли не совпадают' : '');
+        };
+        input.addEventListener('input', check);
+        if (other) other.addEventListener('input', check);
+    });
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Вакансии{% endblock %}
+{% block content %}
+<h1 class="h2">Вакансии</h1>
+{% for vac in vacancies %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h5">{{ vac.title }}</h2>
+        {% if vac.salary %}<p><strong>Зарплата:</strong> {{ vac.salary }}</p>{% endif %}
+        <p>{{ vac.description }}</p>
+        {% if vac.requirements %}<p><strong>Требования:</strong> {{ vac.requirements }}</p>{% endif %}
+        <small class="text-muted">Добавлено: {{ vac.created_at|date:"d/m/Y" }}</small>
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">Активных вакансий нет.</div>
+{% endfor %}
+{% endblock %}

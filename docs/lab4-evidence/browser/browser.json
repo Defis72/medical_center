@@ -1,0 +1,495 @@
+{
+  "versions": {
+    "chrome": "158.0.8127.38",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "results": [
+    {
+      "profile": "chrome",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Реакция при наведении",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1400px"
+    },
+    {
+      "profile": "chrome",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": true,
+      "detail": "Переполнение 0px"
+    },
+    {
+      "profile": "chrome",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Реакция при наведении",
+      "passed": null,
+      "detail": "На устройстве без hover."
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Мобильное меню",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1538px"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": null,
+      "detail": "Проверяется на настольном профиле."
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "booking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Реакция при наведении",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1399px"
+    },
+    {
+      "profile": "firefox",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": true,
+      "detail": "Переполнение 0px"
+    },
+    {
+      "profile": "firefox",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Реакция при наведении",
+      "passed": null,
+      "detail": "На устройстве без hover."
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Мобильное меню",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1537px"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": null,
+      "detail": "Проверяется на настольном профиле."
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "booking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Реакция при наведении",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1400px"
+    },
+    {
+      "profile": "webkit",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": true,
+      "detail": "Переполнение 0px"
+    },
+    {
+      "profile": "webkit",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Реакция при наведении",
+      "passed": null,
+      "detail": "На устройстве без hover."
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Мобильное меню",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Ссылки, кнопки, логотип, изображение",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Ширина главной с длинной строкой",
+      "passed": false,
+      "detail": "Переполнение 1538px"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Масштаб 125% (CSS zoom)",
+      "passed": null,
+      "detail": "Проверяется на настольном профиле."
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Пустая выдача",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "catalog",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "booking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

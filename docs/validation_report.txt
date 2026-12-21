@@ -1,0 +1,32 @@
+Отчёт проверки валидатором W3C (Nu Html Checker, vnu.jar) — 02/10/2026
+Проверено страниц: 25 (гость, клиент, врач, администратор). Ошибок: 0. Предупреждений: 0.
+
+Страницы:
+  - accounts_login.html
+  - accounts_profile.html
+  - accounts_register.html
+  - clinic_admin_appointments.html
+  - clinic_appointment_create.html
+  - clinic_cart.html
+  - clinic_checkout.html
+  - clinic_client_cabinet.html
+  - clinic_doctor_list.html
+  - clinic_home.html
+  - clinic_html_demo.html
+  - clinic_promo_list.html
+  - clinic_review_create.html
+  - clinic_reviews.html
+  - clinic_service_list.html
+  - clinic_statistics.html
+  - doctor_cabinet.html
+  - doctor_detail.html
+  - pages_about.html
+  - pages_contacts.html
+  - pages_glossary.html
+  - pages_news.html
+  - pages_privacy.html
+  - pages_vacancies.html
+  - service_detail.html
+
+Команда: python tools/validate_html.py --vnu vnu.jar
+Семантика: проверена правилами vnu (иерархия заголовков h1-h6, секции с заголовками, label/for, alt у изображений, роли и ARIA).

@@ -1,0 +1,29 @@
+@startuml use_case_purchase
+title UC-4 — покупка услуг онлайн
+left to right direction
+skinparam usecaseBackgroundColor #F4F8FF
+skinparam usecaseBorderColor #3B6FB6
+actor "Клиент" as Client
+actor "Администратор" as Admin
+rectangle "Корзина и оплата" {
+  usecase "Добавить услугу в корзину" as Add
+  usecase "Изменить количество (+/−)" as Qty
+  usecase "Удалить позицию" as Rm
+  usecase "Применить промокод" as Promo
+  usecase "Проверить срок действия\nпромокода" as PromoCheck
+  usecase "Оплатить заказ" as Pay
+  usecase "Проверить данные карты\n(Луна, срок, CVC)" as Card
+  usecase "Просмотреть заказ" as View
+  usecase "Просмотреть заказы\nи выручку" as AdmView
+}
+Client --> Add
+Client --> Qty
+Client --> Rm
+Client --> Promo
+Client --> Pay
+Client --> View
+Promo ..> PromoCheck : <<include>>
+Pay ..> Card : <<include>>
+Promo ..> Pay : <<extend>>
+Admin --> AdmView
+@enduml

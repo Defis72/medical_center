@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Async demo</title>
+</head>
+<body>
+<h1>Демонстрация asyncio</h1>
+<p>Три задачи запущены одновременно через <code>asyncio.gather()</code>. Они завершились в порядке окончания ожидания, а не в порядке запуска:</p>
+<ol>
+{% for result in results %}
+<li>{{ result }}</li>
+{% endfor %}
+</ol>
+<p>Общее время: <b>{{ elapsed }} с</b> (последовательно было бы около {{ sequential }} с).</p>
+<p><a href="/">На главную</a></p>
+</body>
+</html>

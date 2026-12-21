@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Погода{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-cloud-sun"></i> Погода</h1>
+<form method="get" class="mb-4">
+    <div class="input-group" style="max-width:400px">
+        <input type="text" name="city" value="{{ city }}" class="form-control" placeholder="Город">
+        <button type="submit" class="btn btn-primary">Получить</button>
+    </div>
+</form>
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+{% if data %}
+<div class="card" style="max-width:400px">
+    <div class="card-body">
+        <h2 class="h4">{{ data.city }}</h2>
+        <h2 class="text-primary">{{ data.temp }}°C</h2>
+        <p>Ощущается как {{ data.feels_like }}°C</p>
+        <p>{{ data.description|capfirst }}</p>
+        <p><i class="bi bi-droplet"></i> Влажность: {{ data.humidity }}%</p>
+        <p><i class="bi bi-wind"></i> Ветер: {{ data.wind }} м/с</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

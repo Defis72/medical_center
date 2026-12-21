@@ -1,0 +1,167 @@
+FFFFFFFFFFFFFFFFF....................................................... [ 76%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_bug07_weak_password_is_rejected[12345678] ________________
+tests/scenario/test_known_defects.py:87: in test_bug07_weak_password_is_rejected
+    assert not User.objects.filter(username='u1').exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = <QuerySet [<User: u1>]>.exists
+E    +      where <QuerySet [<User: u1>]> = filter(username='u1')
+E    +        where filter = <django.contrib.auth.models.UserManager object at 0x10ba25090>.filter
+E    +          where <django.contrib.auth.models.UserManager object at 0x10ba25090> = User.objects
+_______________________ test_bug08_email_must_be_unique ________________________
+tests/scenario/test_known_defects.py:94: in test_bug08_email_must_be_unique
+    assert User.objects.filter(email__iexact='same@test.by').count() == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = count()
+E    +    where count = <QuerySet [<User: first>, <User: u1>]>.count
+E    +      where <QuerySet [<User: first>, <User: u1>]> = filter(email__iexact='same@test.by')
+E    +        where filter = <django.contrib.auth.models.UserManager object at 0x10ba25090>.filter
+E    +          where <django.contrib.auth.models.UserManager object at 0x10ba25090> = User.objects
+___________________ test_bug04_overlapping_slot_is_rejected ____________________
+tests/scenario/test_known_defects.py:60: in test_bug04_overlapping_slot_is_rejected
+    assert Appointment.objects.count() == 1 and resp.status_code == 200
+E   assert (2 == 1)
+E    +  where 2 = count()
+E    +    where count = <django.db.models.manager.Manager object at 0x10d0b11d0>.count
+E    +      where <django.db.models.manager.Manager object at 0x10d0b11d0> = Appointment.objects
+----------------------------- Captured stderr call -----------------------------
+INFO Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 10:00:00+03:00
+INFO Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 10:15:00+03:00
+------------------------------ Captured log call -------------------------------
+INFO     clinic:views.py:166 Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 10:00:00+03:00
+INFO     clinic:views.py:166 Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 10:15:00+03:00
+_______________ test_bug10_inactive_objects_return_404[service] ________________
+tests/scenario/test_known_defects.py:119: in test_bug10_inactive_objects_return_404
+    assert client.get(reverse(f'clinic:{kind}_detail', args=[obj.pk])).status_code == 404
+E   assert 200 == 404
+E    +  where 200 = <TemplateResponse status_code=200, "text/html; charset=utf-8">.status_code
+E    +    where <TemplateResponse status_code=200, "text/html; charset=utf-8"> = get('/services/1/')
+E    +      where get = <django.test.client.Client object at 0x10cf11e10>.get
+E    +      and   '/services/1/' = reverse('clinic:service_detail', args=[1])
+_________________ test_bug03_inactive_doctor_cannot_be_booked __________________
+tests/scenario/test_known_defects.py:52: in test_bug03_inactive_doctor_cannot_be_booked
+    assert not form.is_valid()
+E   assert not True
+E    +  where True = is_valid()
+E    +    where is_valid = <AppointmentForm bound=True, valid=True, fields=(doctor;services;appointment_date;notes)>.is_valid
+_______________ test_bug11_completed_cannot_return_to_scheduled ________________
+tests/scenario/test_known_defects.py:129: in test_bug11_completed_cannot_return_to_scheduled
+    assert appt.status == 'completed'
+E   AssertionError: assert 'scheduled' == 'completed'
+E     
+E     - completed
+E     + scheduled
+________________ test_bug07_weak_password_is_rejected[qwertyui] ________________
+tests/scenario/test_known_defects.py:87: in test_bug07_weak_password_is_rejected
+    assert not User.objects.filter(username='u1').exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = <QuerySet [<User: u1>]>.exists
+E    +      where <QuerySet [<User: u1>]> = filter(username='u1')
+E    +        where filter = <django.contrib.auth.models.UserManager object at 0x10ba25090>.filter
+E    +          where <django.contrib.auth.models.UserManager object at 0x10ba25090> = User.objects
+________________ test_bug06_doctor_income_counts_only_completed ________________
+tests/scenario/test_known_defects.py:76: in test_bug06_doctor_income_counts_only_completed
+    assert ctx['total_income'] == service.price
+E   AssertionError: assert Decimal('120') == Decimal('40.00')
+E    +  where Decimal('40.00') = <Service: УЗИ брюшной полости (40.00 руб.)>.price
+________________ test_bug07_weak_password_is_rejected[password] ________________
+tests/scenario/test_known_defects.py:87: in test_bug07_weak_password_is_rejected
+    assert not User.objects.filter(username='u1').exists()
+E   AssertionError: assert not True
+E    +  where True = exists()
+E    +    where exists = <QuerySet [<User: u1>]>.exists
+E    +      where <QuerySet [<User: u1>]> = filter(username='u1')
+E    +        where filter = <django.contrib.auth.models.UserManager object at 0x10ba25090>.filter
+E    +          where <django.contrib.auth.models.UserManager object at 0x10ba25090> = User.objects
+__________ test_bug02_past_scheduled_appointment_cannot_be_cancelled ___________
+tests/scenario/test_known_defects.py:43: in test_bug02_past_scheduled_appointment_cannot_be_cancelled
+    assert appt.status == 'scheduled'
+E   AssertionError: assert 'cancelled' == 'scheduled'
+E     
+E     - scheduled
+E     + cancelled
+----------------------------- Captured stderr call -----------------------------
+INFO Отменена запись 1
+------------------------------ Captured log call -------------------------------
+INFO     clinic:views.py:179 Отменена запись 1
+_____________ test_bug05_booking_outside_working_hours_is_rejected _____________
+tests/scenario/test_known_defects.py:67: in test_bug05_booking_outside_working_hours_is_rejected
+    assert resp.status_code == 200 and not Appointment.objects.exists()
+E   assert (302 == 200)
+E    +  where 302 = <HttpResponseRedirect status_code=302, "text/html; charset=utf-8", url="/cabinet/">.status_code
+----------------------------- Captured stderr call -----------------------------
+INFO Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 03:00:00+03:00
+------------------------------ Captured log call -------------------------------
+INFO     clinic:views.py:166 Новая запись: Мария Сидорова -> Др. Иван Петров 2026-12-03 03:00:00+03:00
+_________________ test_bug13_doctor_does_not_see_booking_form __________________
+tests/scenario/test_known_defects.py:141: in test_bug13_doctor_does_not_see_booking_form
+    assert resp.status_code in (302, 403)
+E   assert 200 in (302, 403)
+E    +  where 200 = <HttpResponse status_code=200, "text/html; charset=utf-8">.status_code
+___________ test_bug12_search_still_applies_when_price_range_invalid ___________
+tests/scenario/test_known_defects.py:135: in test_bug12_search_still_applies_when_price_range_invalid
+    assert [s.name for s in resp.context['services']] == ['ЭКГ']
+E   AssertionError: assert ['УЗИ брюшной полости', 'ЭКГ'] == ['ЭКГ']
+E     
+E     At index 0 diff: 'УЗИ брюшной полости' != 'ЭКГ'
+E     Left contains one more item: 'ЭКГ'
+E     Use -v to get more diff
+_____________ test_bug01_final_state_cannot_be_cancelled[no_show] ______________
+tests/scenario/test_known_defects.py:35: in test_bug01_final_state_cannot_be_cancelled
+    assert appt.status == final_status
+E   AssertionError: assert 'cancelled' == 'no_show'
+E     
+E     - no_show
+E     + cancelled
+----------------------------- Captured stderr call -----------------------------
+INFO Отменена запись 1
+------------------------------ Captured log call -------------------------------
+INFO     clinic:views.py:179 Отменена запись 1
+____________ test_bug01_final_state_cannot_be_cancelled[completed] _____________
+tests/scenario/test_known_defects.py:35: in test_bug01_final_state_cannot_be_cancelled
+    assert appt.status == final_status
+E   AssertionError: assert 'cancelled' == 'completed'
+E     
+E     - completed
+E     + cancelled
+----------------------------- Captured stderr call -----------------------------
+INFO Отменена запись 1
+------------------------------ Captured log call -------------------------------
+INFO     clinic:views.py:179 Отменена запись 1
+________________ test_bug10_inactive_objects_return_404[doctor] ________________
+tests/scenario/test_known_defects.py:119: in test_bug10_inactive_objects_return_404
+    assert client.get(reverse(f'clinic:{kind}_detail', args=[obj.pk])).status_code == 404
+E   assert 200 == 404
+E    +  where 200 = <TemplateResponse status_code=200, "text/html; charset=utf-8">.status_code
+E    +    where <TemplateResponse status_code=200, "text/html; charset=utf-8"> = get('/doctors/1/')
+E    +      where get = <django.test.client.Client object at 0x10d20ee90>.get
+E    +      and   '/doctors/1/' = reverse('clinic:doctor_detail', args=[1])
+___________________ test_bug09_cart_total_is_never_negative ____________________
+tests/scenario/test_known_defects.py:111: in test_bug09_cart_total_is_never_negative
+    assert cart_summary(patient.user, 'MEGA').total >= 0
+E   AssertionError: assert Decimal('-20.00') >= 0
+E    +  where Decimal('-20.00') = CartSummary(items=[<CartItem: pat_test · УЗИ брюшной полости × 1>], subtotal=Decimal('40.00'), promo=<PromoCode: MEGA (150%)>, discount=Decimal('60.00'), total=Decimal('-20.00')).total
+E    +    where CartSummary(items=[<CartItem: pat_test · УЗИ брюшной полости × 1>], subtotal=Decimal('40.00'), promo=<PromoCode: MEGA (150%)>, discount=Decimal('60.00'), total=Decimal('-20.00')) = cart_summary(<User: pat_test>, 'MEGA')
+E    +      where <User: pat_test> = <Patient: Мария Сидорова>.user
+=========================== short test summary info ============================
+FAILED tests/scenario/test_known_defects.py::test_bug07_weak_password_is_rejected[12345678]
+FAILED tests/scenario/test_known_defects.py::test_bug08_email_must_be_unique
+FAILED tests/scenario/test_known_defects.py::test_bug04_overlapping_slot_is_rejected
+FAILED tests/scenario/test_known_defects.py::test_bug10_inactive_objects_return_404[service]
+FAILED tests/scenario/test_known_defects.py::test_bug03_inactive_doctor_cannot_be_booked
+FAILED tests/scenario/test_known_defects.py::test_bug11_completed_cannot_return_to_scheduled
+FAILED tests/scenario/test_known_defects.py::test_bug07_weak_password_is_rejected[qwertyui]
+FAILED tests/scenario/test_known_defects.py::test_bug06_doctor_income_counts_only_completed
+FAILED tests/scenario/test_known_defects.py::test_bug07_weak_password_is_rejected[password]
+FAILED tests/scenario/test_known_defects.py::test_bug02_past_scheduled_appointment_cannot_be_cancelled
+FAILED tests/scenario/test_known_defects.py::test_bug05_booking_outside_working_hours_is_rejected
+FAILED tests/scenario/test_known_defects.py::test_bug13_doctor_does_not_see_booking_form
+FAILED tests/scenario/test_known_defects.py::test_bug12_search_still_applies_when_price_range_invalid
+FAILED tests/scenario/test_known_defects.py::test_bug01_final_state_cannot_be_cancelled[no_show]
+FAILED tests/scenario/test_known_defects.py::test_bug01_final_state_cannot_be_cancelled[completed]
+FAILED tests/scenario/test_known_defects.py::test_bug10_inactive_objects_return_404[doctor]
+FAILED tests/scenario/test_known_defects.py::test_bug09_cart_total_is_never_negative
+17 failed, 77 passed, 190 deselected in 0.85s

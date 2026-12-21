@@ -1,0 +1,21 @@
+@startuml state_order
+title Жизненный цикл покупки: корзина → заказ
+skinparam stateBackgroundColor #F4F8FF
+skinparam stateBorderColor #3B6FB6
+hide empty description
+[*] --> Empty
+state "Корзина пуста" as Empty
+state "Корзина заполнена" as Filled
+state "Скидка применена" as Discount
+state "Заказ оплачен\n(Order.status = paid)" as Paid
+Empty --> Filled : добавить услугу\n/ POST /cart/add/<id>/
+Filled --> Filled : +/− количество\n[1 ≤ qty ≤ 20]
+Filled --> Empty : удалить последнюю позицию
+Filled --> Discount : применить промокод\n[код действует сегодня]
+Discount --> Filled : сбросить промокод\nили код недействителен
+Discount --> Discount : +/− количество
+Filled --> Paid : оплатить\n[данные карты корректны]
+Discount --> Paid : оплатить\n[данные карты корректны]
+Filled --> Filled : оплатить\n[карта некорректна] / ошибка формы
+Paid --> [*] : корзина очищена
+@enduml

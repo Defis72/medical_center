@@ -1,0 +1,47 @@
+# Запуск проекта локально:  docker compose up --build
+# Сайт: http://localhost:8000   Админка: логин admin / пароль admin12345 (см. переменные ниже)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: medical_center
+      POSTGRES_USER: medical_center
+      POSTGRES_PASSWORD: medical_center
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medical_center -d medical_center"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    # Публичный образ проекта на Docker Hub (замените your-dockerhub-login на свой логин):
+    #   docker build -t your-dockerhub-login/medical-center:latest .
+    #   docker push your-dockerhub-login/medical-center:latest
+    image: ${DOCKER_IMAGE:-your-dockerhub-login/medical-center:latest}
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgres://medical_center:medical_center@db:5432/medical_center
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      DEBUG: "False"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ALLOWED_HOSTS: "*"
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      EXCHANGERATE_API_KEY: ${EXCHANGERATE_API_KEY:-}
+      LOAD_DEMO_DATA: "1"
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_PASSWORD: admin12345
+      DJANGO_SUPERUSER_EMAIL: admin@example.com
+    volumes:
+      - media_data:/app/media
+      - ./logs:/app/logs
+
+volumes:
+  postgres_data:
+  media_data:

@@ -1,0 +1,1884 @@
+{
+  "info": {
+    "name": "Медицинский центр — ЛР4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8044"
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "order_path",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Гость получает отказ JSON",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/services/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test('Контракт ошибки', () => pm.expect(pm.response.json()).to.eql({detail: 'Authentication required'}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /cabinet/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/cabinet/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /doctor/cabinet/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/doctor/cabinet/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /admin-panel/appointments/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/appointments/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /admin-panel/statistics/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/statistics/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /api/weather/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/weather/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прямой URL без входа /api/exchange/",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/exchange/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/accounts/login/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Неизвестная ручка API",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/unknown/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test('Нет внутренних сведений', () => pm.expect(pm.response.text()).not.to.match(/Traceback|\\.py, line \\d+|Using the URLconf|SELECT .* FROM/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Главная",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Здоровье\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Каталог, фильтр и поиск",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/services/?search={{suffix}}&min_price=40&max_price=40"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Найдена услуга стенда', () => pm.expect(pm.response.text()).to.include(pm.environment.get('service_name')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Перевернутый диапазон",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/services/?min_price=100&max_price=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Минимальная цена больше максимальной\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Карточка услуги",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/services/{{service}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"40\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Несуществующая услуга",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/services/999999999/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список врачей",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/doctors/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Иван\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Карточка врача",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/doctors/{{doctor}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Иван\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Промокоды",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/promos/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Акции и промокоды\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма регистрации",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/register/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Регистрация с несовпадающими паролями",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/register/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "registered_{{suffix}}"
+            },
+            {
+              "key": "first_name",
+              "value": "Анна"
+            },
+            {
+              "key": "last_name",
+              "value": "Иванова"
+            },
+            {
+              "key": "email",
+              "value": "lab4-{{suffix}}@example.test"
+            },
+            {
+              "key": "birth_date",
+              "value": "1995-01-01"
+            },
+            {
+              "key": "password1",
+              "value": "{{password}}"
+            },
+            {
+              "key": "password2",
+              "value": "Different567!"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"не совпадают\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Регистрация",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/register/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "registered_{{suffix}}"
+            },
+            {
+              "key": "first_name",
+              "value": "Анна"
+            },
+            {
+              "key": "last_name",
+              "value": "Иванова"
+            },
+            {
+              "key": "email",
+              "value": "lab4-{{suffix}}@example.test"
+            },
+            {
+              "key": "birth_date",
+              "value": "1995-01-01"
+            },
+            {
+              "key": "password1",
+              "value": "{{password}}"
+            },
+            {
+              "key": "password2",
+              "value": "{{password}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Завершить сессию",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/logout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма входа",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/login/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход с неверным паролем",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/login/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "Wrong!"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Сессия не выдана', () => pm.expect(pm.cookies.get('sessionid')).to.not.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Открыть форму входа username",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/login/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Войти как username",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/login/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);",
+              "pm.test('Создана сессия', () => pm.expect(pm.cookies.get('sessionid')).to.be.a('string').and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Услуги в сессии",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/services/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const payload = pm.response.json();",
+              "pm.test('Количество совпало', () => pm.expect(payload.count).to.eql(payload.results.length));",
+              "pm.test('Поля и значения услуги', () => pm.expect(payload.results.find(x => x.id === +pm.environment.get('service'))).to.eql({id: +pm.environment.get('service'), name: pm.environment.get('service_name'), category: 'Диагностика', price: '40.00', duration_minutes: 30}));",
+              "pm.test('Скрытая услуга исключена', () => pm.expect(payload.results.some(x => x.id === +pm.environment.get('hidden_service'))).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Личный кабинет",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/cabinet/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Личный кабинет\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Профиль",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/profile/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Мой профиль\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Погода — демо",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/weather/?city=Минск"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Минск\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"демо-режим\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Курсы — демо",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/exchange/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"USD\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"EUR\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"RUB\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма записи",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/appointment/create/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"appointment_date\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Запись в прошлом",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/appointment/create/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "services",
+              "value": "{{service}}"
+            },
+            {
+              "key": "notes",
+              "value": "ЛР4 {{suffix}}"
+            },
+            {
+              "key": "appointment_date",
+              "value": "2000-01-01T10:00"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Дата записи не может быть в прошлом\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Запись на приём",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/appointment/create/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "services",
+              "value": "{{service}}"
+            },
+            {
+              "key": "notes",
+              "value": "ЛР4 {{suffix}}"
+            },
+            {
+              "key": "appointment_date",
+              "value": "{{slot}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/cabinet/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чужая запись не отменяется",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/appointment/{{other_appointment}}/cancel/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Своя запись отменяется",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/appointment/{{appointment}}/cancel/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/cabinet/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Неадмину нельзя открыть статистику",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/statistics/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Корзина",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/cart/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Корзина заказа\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Добавить активную услугу",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/add/{{service}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отклонить неактивную услугу",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/add/{{hidden_service}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Уменьшить количество",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/update/{{item}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "action",
+              "value": "dec"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чужая позиция не меняется",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/update/{{other_item}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "action",
+              "value": "inc"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удалить позицию",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/remove/{{item}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Добавить перед оплатой",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/add/{{service}}/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Применить промокод в нижнем регистре",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/promo/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "code",
+              "value": "{{promo}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Оплата со скидкой",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/cart/checkout/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"card_holder\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"36,00\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отклонить неверную карту",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/checkout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "card_holder",
+              "value": "ANNA IVANOVA"
+            },
+            {
+              "key": "card_number",
+              "value": "4111111111111112"
+            },
+            {
+              "key": "expiry",
+              "value": "{{expiry}}"
+            },
+            {
+              "key": "cvc",
+              "value": "123"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"card_number\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Успешная оплата",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/cart/checkout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "card_holder",
+              "value": "ANNA IVANOVA"
+            },
+            {
+              "key": "card_number",
+              "value": "4111111111111111"
+            },
+            {
+              "key": "expiry",
+              "value": "{{expiry}}"
+            },
+            {
+              "key": "cvc",
+              "value": "123"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "const location = pm.response.headers.get('Location') || '';",
+              "pm.test('Выдан новый заказ', () => pm.expect(location).to.match(/^\\/orders\\/\\d+\\/$/));",
+              "if (location) pm.collectionVariables.set('order_path', location);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Заказ виден владельцу",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}{{order_path}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Оплачено\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"36,00\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пустая корзина после оплаты",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/cart/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Корзина пуста\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отзывы",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/reviews/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Отзывы\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма отзыва",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/reviews/add/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"rating\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Короткий отзыв",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/reviews/add/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "rating",
+              "value": "5"
+            },
+            {
+              "key": "text",
+              "value": "Кратко"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"не менее 10 символов\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отправить отзыв",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/reviews/add/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "rating",
+              "value": "5"
+            },
+            {
+              "key": "text",
+              "value": "Отзыв на модерации {{suffix}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/reviews/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отзыв скрыт до проверки",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/reviews/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Текст скрыт', () => pm.expect(pm.response.text()).not.to.include('Отзыв на модерации ' + pm.environment.get('suffix')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Завершить сессию",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/logout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Открыть форму входа doctor_username",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/login/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Войти как doctor_username",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/login/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "{{doctor_username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);",
+              "pm.test('Создана сессия', () => pm.expect(pm.cookies.get('sessionid')).to.be.a('string').and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Кабинет врача",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/doctor/cabinet/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Кабинет врача\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Карта своего пациента",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/doctor/patient/{{patient}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Сидорова\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Чужой заказ запрещён",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}{{order_path}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Завершить сессию",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/logout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Открыть форму входа admin_username",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/accounts/login/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Войти как admin_username",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/login/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "username",
+              "value": "{{admin_username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "const cookie = pm.cookies.get('csrftoken');",
+              "pm.test('CSRF cookie получена', () => pm.expect(cookie).to.be.a('string').and.not.empty);",
+              "if (cookie) pm.collectionVariables.set('csrf', cookie);",
+              "pm.test('Создана сессия', () => pm.expect(pm.cookies.get('sessionid')).to.be.a('string').and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Администратор видит заказ",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}{{order_path}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Оплачено\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список записей",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/appointments/?doctor={{doctor}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Сидорова\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма управления записью",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/edit/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"appointment_date\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Перенос администратором",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/edit/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "services",
+              "value": "{{service}}"
+            },
+            {
+              "key": "notes",
+              "value": "ЛР4 {{suffix}}"
+            },
+            {
+              "key": "appointment_date",
+              "value": "{{new_slot}}"
+            },
+            {
+              "key": "status",
+              "value": "scheduled"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));",
+              "pm.test('Переход', () => pm.expect(pm.response.headers.get('Location')).to.include('/admin-panel/appointments/'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Завершение администратором",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/edit/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "doctor",
+              "value": "{{doctor}}"
+            },
+            {
+              "key": "services",
+              "value": "{{service}}"
+            },
+            {
+              "key": "notes",
+              "value": "ЛР4 {{suffix}}"
+            },
+            {
+              "key": "appointment_date",
+              "value": "{{new_slot}}"
+            },
+            {
+              "key": "status",
+              "value": "completed"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Статистика после завершения",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/statistics/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Статистика\"));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"40\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Форма удаления",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/delete/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Содержимое', () => pm.expect(pm.response.text()).to.include(\"Удалить\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удаление администратором",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/delete/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удалённая запись недоступна",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/admin-panel/appointment/{{other_appointment}}/edit/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Завершить сессию",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/accounts/logout/",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrf}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 302\", () => pm.response.to.have.status(302));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

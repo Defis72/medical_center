@@ -1,0 +1,42 @@
+@startuml architecture
+title Архитектура системы (Django MVT)
+skinparam componentStyle rectangle
+skinparam shadowing false
+actor "Браузер\n(гость / клиент / врач / админ)" as B
+node "Django 5.2 (WSGI: runserver / gunicorn)" {
+  component "medical_center\n(settings, urls,\nlogging)" as Core
+  component "Middleware\n(Session, CSRF, Auth,\nWhiteNoise)" as MW
+  package "Приложения" {
+    component "clinic\n(услуги, врачи, записи,\nкорзина, статистика, API)" as Clinic
+    component "accounts\n(регистрация, вход,\nпрофиль)" as Acc
+    component "pages\n(о компании, новости,\nFAQ, контакты, вакансии)" as Pages
+  }
+  component "Django Admin\n/admin/" as Adm
+  component "Шаблоны\ntemplates/*.html" as Tpl
+  component "ORM (models.py)" as ORM
+}
+database "SQLite (локально)\nPostgreSQL 16 (prod)" as DB
+folder "media/ (фото, видео)\nstatic/ (css, img)\nlogs/django.log" as FS
+cloud "OpenWeatherMap API" as OWM
+cloud "ExchangeRate-API" as XR
+cloud "CDN: Bootstrap,\nChart.js" as CDN
+
+B --> MW : HTTP
+MW --> Core
+Core --> Clinic
+Core --> Acc
+Core --> Pages
+Core --> Adm
+Clinic --> Tpl
+Acc --> Tpl
+Pages --> Tpl
+Clinic --> ORM
+Acc --> ORM
+Pages --> ORM
+Adm --> ORM
+ORM --> DB : SQL
+Clinic --> FS
+Clinic --> OWM : HTTPS (requests)
+Clinic --> XR : HTTPS (requests)
+B ..> CDN : JS/CSS
+@enduml

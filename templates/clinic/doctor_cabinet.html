@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load tz_extras %}
+{% block title %}Кабинет врача{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-clipboard2-pulse"></i> Кабинет врача: {{ doctor.get_full_name }}</h1>
+<p class="text-muted">Суммарная стоимость процедур по вашим пациентам: <strong>{{ total_income }} руб.</strong></p>
+
+<ul class="nav nav-tabs mb-4" id="doctorTabs" role="tablist">
+    <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#today">Сегодня ({{ today_appointments.count }})</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#upcoming">Предстоящие ({{ appointments.count }})</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#patients">Мои пациенты ({{ patients_data|length }})</button>
+    </li>
+    <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#schedule">Моё расписание</button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="today">
+        <h2 class="h5">Пациенты на сегодня</h2>
+        {% for appt in today_appointments %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>{{ appt.appointment_date|time:"H:i" }}</strong> —
+                        <a href="{% url 'clinic:patient_detail' appt.patient.pk %}">{{ appt.patient }}</a>
+                        <span class="badge bg-info ms-2">{{ appt.get_status_display }}</span><br>
+                        {% if appt.services.all %}
+                        Процедуры: {% for s in appt.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}<br>
+                        <strong>Итого: {{ appt.get_total_cost }} руб.</strong>
+                        {% endif %}
+                        {% if appt.notes %}<p class="text-muted small mt-1">{{ appt.notes }}</p>{% endif %}
+                    </div>
+                    <a href="{% url 'clinic:patient_detail' appt.patient.pk %}" class="btn btn-sm btn-outline-primary">Карта</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">На сегодня записей нет.</p>
+        {% endfor %}
+    </div>
+
+    <div class="tab-pane fade" id="upcoming">
+        <h2 class="h5">Предстоящие записи</h2>
+        <table class="table table-hover">
+            <thead><tr><th>Дата/время</th><th>Пациент</th><th>Услуги</th><th>Сумма</th><th></th></tr></thead>
+            <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{% dual_dt appt.appointment_date %}</td>
+                <td><a href="{% url 'clinic:patient_detail' appt.patient.pk %}">{{ appt.patient }}</a></td>
+                <td>{% for s in appt.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ appt.get_total_cost }} руб.</td>
+                <td><span class="badge bg-info">{{ appt.get_status_display }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-muted">Нет предстоящих записей.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="tab-pane fade" id="patients">
+        <h2 class="h5">Все мои пациенты</h2>
+        <table class="table table-hover">
+            <thead><tr><th>Пациент</th><th>Возраст</th><th>Группа крови</th><th>Общая стоимость</th><th></th></tr></thead>
+            <tbody>
+            {% for item in patients_data %}
+            <tr>
+                <td>{{ item.patient }}</td>
+                <td>{{ item.patient.get_age|default:"—" }}</td>
+                <td>{{ item.patient.blood_type|default:"—" }}</td>
+                <td>{{ item.total }} руб.</td>
+                <td><a href="{% url 'clinic:patient_detail' item.patient.pk %}" class="btn btn-sm btn-outline-primary">Карта</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-muted">Нет пациентов.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="tab-pane fade" id="schedule">
+        <h2 class="h5">Расписание приёмов</h2>
+        <table class="table table-sm w-auto">
+            <thead><tr><th>День недели</th><th>Время</th><th>Кабинет</th></tr></thead>
+            <tbody>
+            {% for sch in schedules %}
+            <tr><td>{{ sch.get_weekday_display }}</td><td>{{ sch.start_time|time:"H:i" }} — {{ sch.end_time|time:"H:i" }}</td><td>{{ sch.cabinet|default:"—" }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-muted">Расписание не задано.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

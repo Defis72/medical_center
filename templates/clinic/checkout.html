@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Оплата{% endblock %}
+{% block content %}
+<h1 class="h2"><i class="bi bi-credit-card"></i> Оплата услуг</h1>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">Данные банковской карты</div>
+            <div class="card-body">
+                <div class="alert alert-warning small">
+                    Учебная имитация оплаты: реального списания нет, данные карты не передаются и не сохраняются.
+                    Для проверки используйте номер <strong>4242 4242 4242 4242</strong>, любой будущий срок и любой CVC.
+                </div>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<div class="text-danger small">{{ field.errors|join:" " }}</div>{% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-success btn-lg w-100">Оплатить {{ summary.total }} руб.</button>
+                    <a href="{% url 'clinic:cart' %}" class="btn btn-link w-100 mt-2">Вернуться в корзину</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">Ваш заказ</div>
+            <ul class="list-group list-group-flush">
+                {% for item in summary.items %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ item.service.name }} × {{ item.quantity }}</span><span>{{ item.line_total }} руб.</span>
+                </li>
+                {% endfor %}
+                {% if summary.promo %}
+                <li class="list-group-item d-flex justify-content-between text-success">
+                    <span>Промокод {{ summary.promo.code }} (−{{ summary.promo.discount_percent }}%)</span><span>−{{ summary.discount }} руб.</span>
+                </li>
+                {% endif %}
+                <li class="list-group-item d-flex justify-content-between fw-bold fs-5"><span>Итого</span><span>{{ summary.total }} руб.</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

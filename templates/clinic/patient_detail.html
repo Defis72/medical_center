@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Карта пациента{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">Карта пациента</div>
+            <div class="card-body">
+                <h1 class="h5">{{ patient }}</h1>
+                <p><strong>Возраст:</strong> {{ patient.get_age|default:"—" }}</p>
+                <p><strong>Группа крови:</strong> {{ patient.blood_type|default:"—" }}</p>
+                {% if patient.allergies %}<p><strong>Аллергии:</strong> {{ patient.allergies }}</p>{% endif %}
+                {% if patient.notes %}<p><strong>Примечания:</strong> {{ patient.notes }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h2 class="h5">Диагнозы</h2>
+        <table class="table table-sm">
+            <thead><tr><th>МКБ-10</th><th>Диагноз</th><th>Дата</th><th>Статус</th></tr></thead>
+            <tbody>
+            {% for d in diagnoses %}
+            <tr>
+                <td>{{ d.icd_code }}</td>
+                <td>{{ d.name }}</td>
+                <td>{{ d.date_diagnosed|date:"d/m/Y" }}</td>
+                <td>{% if d.is_active %}<span class="badge bg-warning">Активный</span>{% else %}<span class="badge bg-secondary">В анамнезе</span>{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-muted">Диагнозов нет.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <h2 class="h5">История посещений</h2>
+        <table class="table table-sm">
+            <thead><tr><th>Дата</th><th>Врач</th><th>Услуги</th><th>Сумма</th><th>Статус</th></tr></thead>
+            <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ appt.doctor.get_full_name }}</td>
+                <td>{% for s in appt.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ appt.get_total_cost }} руб.</td>
+                <td><span class="badge bg-info">{{ appt.get_status_display }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-muted">Посещений нет.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

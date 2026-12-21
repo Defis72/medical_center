@@ -1,0 +1,26 @@
+accounts/admin.py:1:28: F401 [*] `django.contrib.admin` imported but unused
+accounts/forms.py:4:8: F401 [*] `datetime` imported but unused
+accounts/models.py:1:23: F401 [*] `django.db.models` imported but unused
+accounts/urls.py:1:31: F401 [*] `django.urls.re_path` imported but unused
+accounts/views.py:28:13: F841 Local variable `profile` is assigned to but never used
+clinic/admin.py:3:26: F401 [*] `django.utils.timezone` imported but unused
+clinic/management/commands/load_data.py:13:46: F401 [*] `clinic.models.Order` imported but unused
+clinic/management/commands/load_data.py:59:9: F841 Local variable `sp_pediatr` is assigned to but never used
+clinic/models.py:1:8: F401 [*] `datetime` imported but unused
+clinic/test_misc.py:90:9: F841 Local variable `admin_user` is assigned to but never used
+clinic/test_models.py:11:28: F401 [*] `clinic.models.Appointment` imported but unused
+clinic/tests.py:9:33: F401 [*] `.models.Review` imported but unused
+clinic/tests.py:9:66: F401 [*] `.models.Specialization` imported but unused
+clinic/tests.py:10:22: F401 [*] `.models.Schedule` imported but unused
+clinic/tests.py:11:20: F401 [*] `.forms.AppointmentForm` imported but unused
+clinic/tests.py:178:44: F401 [*] `django.core.exceptions.ValidationError` imported but unused
+pages/admin.py:1:28: F401 [*] `django.contrib.admin` imported but unused
+pages/models.py:1:23: F401 [*] `django.db.models` imported but unused
+pages/tests.py:3:40: F401 [*] `django.contrib.auth.models.User` imported but unused
+pages/tests.py:6:26: F401 [*] `django.utils.timezone` imported but unused
+tests/integration/test_database.py:12:63: F401 [*] `clinic.factories.make_doctor` imported but unused
+tests/scenario/test_known_defects.py:8:21: F401 [*] `decimal.Decimal` imported but unused
+tests/scenario/test_known_defects.py:12:25: F401 [*] `django.test.Client` imported but unused
+tests/scenario/test_known_defects.py:18:61: F401 [*] `clinic.models.Service` imported but unused
+Found 24 errors.
+[*] 21 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).

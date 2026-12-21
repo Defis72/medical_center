@@ -1,0 +1,213 @@
+{
+  "versions": {
+    "chrome": "158.0.8127.38",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "results": [
+    {
+      "profile": "chrome",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome",
+      "check": "Много элементов и короткая строка",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Favicon",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Фокус поля",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "Реакция при наведении",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "catalog",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n\n31 !== 1\n"
+    },
+    {
+      "profile": "chrome",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "catalog",
+      "passed": false,
+      "detail": "locator.isVisible: Error: strict mode violation: getByRole('heading', { name: 'Я', exact: true }) resolved to 2 elements:\n    1) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).first()\n    2) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(1)\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: 'Я', exact: true })\u001b[22m\n"
+    },
+    {
+      "profile": "chrome-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "chrome",
+      "check": "booking",
+      "passed": false,
+      "detail": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#id_username')\u001b[22m\n"
+    },
+    {
+      "profile": "chrome",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox",
+      "check": "catalog",
+      "passed": false,
+      "detail": "locator.isVisible: Error: strict mode violation: getByRole('heading', { name: 'Я', exact: true }) resolved to 3 elements:\n    1) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).first()\n    2) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(1)\n    ...\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: 'Я', exact: true })\u001b[22m\n"
+    },
+    {
+      "profile": "firefox",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "catalog",
+      "passed": false,
+      "detail": "locator.isVisible: Error: strict mode violation: getByRole('heading', { name: 'Я', exact: true }) resolved to 4 elements:\n    1) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).first()\n    2) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(1)\n    ...\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: 'Я', exact: true })\u001b[22m\n"
+    },
+    {
+      "profile": "firefox-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "firefox",
+      "check": "booking",
+      "passed": false,
+      "detail": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#id_username')\u001b[22m\n"
+    },
+    {
+      "profile": "firefox",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit",
+      "check": "catalog",
+      "passed": false,
+      "detail": "locator.isVisible: Error: strict mode violation: getByRole('heading', { name: 'Я', exact: true }) resolved to 5 elements:\n    1) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).first()\n    2) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(1)\n    3) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(2)\n    4) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(3)\n    5) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(4)\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: 'Я', exact: true })\u001b[22m\n"
+    },
+    {
+      "profile": "webkit",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Сетка и обычные блоки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Ширина и длинные строки",
+      "passed": true,
+      "detail": "{\"horizontalOverflow\":0,\"aligned\":true,\"titleOverflow\":0}"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "catalog",
+      "passed": false,
+      "detail": "locator.isVisible: Error: strict mode violation: getByRole('heading', { name: 'Я', exact: true }) resolved to 6 elements:\n    1) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).first()\n    2) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(1)\n    3) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(2)\n    4) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(3)\n    5) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(4)\n    6) <h2 class=\"h5 card-title\">Я</h2> aka getByRole('heading', { name: 'Я', exact: true }).nth(5)\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: 'Я', exact: true })\u001b[22m\n"
+    },
+    {
+      "profile": "webkit-360",
+      "check": "Console / Network (catalog)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "profile": "webkit",
+      "check": "booking",
+      "passed": false,
+      "detail": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#id_username')\u001b[22m\n"
+    },
+    {
+      "profile": "webkit",
+      "check": "Console / Network (booking)",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

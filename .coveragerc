@@ -1,0 +1,30 @@
+# Покрытие считается только для кода приложения.
+# Исключены: миграции, конфигурация (settings/urls/wsgi/asgi/apps), сгенерированный
+# и служебный код (tools/, factories), а также сами тесты.
+[run]
+source = .
+branch = False
+omit =
+    venv/*
+    .venv/*
+    */migrations/*
+    manage.py
+    medical_center/settings.py
+    medical_center/wsgi.py
+    medical_center/asgi.py
+    medical_center/formats/*
+    */apps.py
+    tools/*
+    tests/*
+    */tests.py
+    */test_*.py
+    clinic/factories.py
+
+[report]
+show_missing = True
+skip_empty = True
+fail_under = 70
+precision = 1
+
+[html]
+directory = htmlcov

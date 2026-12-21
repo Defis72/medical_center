@@ -1,0 +1,551 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Справочник HTML-элементов{% endblock %}
+{% block meta_description %}Примеры семантической вёрстки: текст, ссылки, списки, таблица, формы с валидацией, изображения, аудио и видео.{% endblock %}
+{% block meta_keywords %}HTML5, семантическая вёрстка, формы, таблицы, мета-данные{% endblock %}
+{% block extra_css %}
+<style>
+    .demo-section { scroll-margin-top: 1rem; }
+    .demo-form input:invalid:not(:placeholder-shown), .demo-form textarea:invalid:not(:placeholder-shown) { border-color: #dc3545; }
+    .demo-form input:valid:not(:placeholder-shown), .demo-form textarea:valid:not(:placeholder-shown) { border-color: #198754; }
+    .poem { white-space: normal; font-style: italic; border-left: 4px solid #0d6efd; padding-left: 1rem; }
+    .narrow-box { width: 10rem; border: 1px dashed #6c757d; padding: .25rem; }
+    pre { background: #212529; color: #f8f9fa; padding: 1rem; border-radius: .5rem; overflow-x: auto; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row">
+    <aside class="col-lg-3 mb-4">
+        <!-- Вертикальная навигация по содержанию страницы -->
+        <nav aria-label="Содержание страницы" class="position-sticky" style="top:1rem">
+            <h2 class="h6">Содержание</h2>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link px-0" href="#meta">1. Мета-данные и иконка</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#text">2. Текст и выделение</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#poem">3. Четверостишие</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#links">4. Ссылки и якоря</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#containers">5. Контейнеры и списки</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#figures">6. Изображения и фигуры</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#navs">7. Навигация</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#table">8. Таблица</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#forms">9. Формы и валидация</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#media">10. iframe, аудио, видео</a></li>
+                <li class="nav-item"><a class="nav-link px-0" href="#global">11. Глобальные атрибуты</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="col-lg-9">
+        <article>
+            <header id="top">
+                <h1 class="h2">Справочник HTML-элементов</h1>
+                <p class="lead">Страница показывает приёмы семантической вёрстки. Текст сгенерирован программой
+                    (<code>clinic/lorem.py</code>), картинки и звук — скриптом <code>tools/make_html_assets.py</code>.</p>
+                <p>{{ lorem_title }}. {{ lorem_paragraphs.0 }}</p>
+            </header>
+
+            <section id="meta" class="demo-section mb-5" aria-labelledby="meta-h">
+                <h2 id="meta-h" class="h3">1. Мета-данные и иконка сайта</h2>
+                <p>В <code>&lt;head&gt;</code> каждой страницы (<code>templates/base.html</code>) размещены:</p>
+                <dl>
+                    <dt><code>&lt;meta charset&gt;</code>, <code>viewport</code></dt>
+                    <dd>кодировка и адаптивность;</dd>
+                    <dt><code>description</code>, <code>keywords</code>, <code>author</code>, <code>robots</code></dt>
+                    <dd>описание страницы и правила индексации для поисковых систем;</dd>
+                    <dt><code>link rel="canonical"</code></dt>
+                    <dd>основной адрес страницы;</dd>
+                    <dt><code>link rel="icon"</code>, <code>apple-touch-icon</code></dt>
+                    <dd>иконка сайта (ICO, SVG, PNG);</dd>
+                    <dt>Open Graph и Twitter Card</dt>
+                    <dd>вид ссылки в соцсетях и мессенджерах;</dd>
+                    <dt>JSON-LD <code>schema.org/MedicalClinic</code></dt>
+                    <dd>микроданные об организации: название, телефон, адрес, часы работы.</dd>
+                </dl>
+                <p>Иконка сайта: <img src="{% static 'img/favicon-32.png' %}" alt="Иконка сайта" width="32" height="32"></p>
+                <p>Микроданные внутри содержимого (microdata):</p>
+                <div itemscope itemtype="https://schema.org/Physician" class="card card-body">
+                    <strong itemprop="name">Иванов Иван Иванович</strong>
+                    <span itemprop="medicalSpecialty">Терапия</span>
+                    <span itemprop="telephone">+375 (29) 111-11-11</span>
+                </div>
+            </section>
+
+            <section id="text" class="demo-section mb-5" aria-labelledby="text-h">
+                <h2 id="text-h" class="h3">2. Текст, семантическое выделение, листинг, сокращения, определения, цитаты, дата и время</h2>
+                <p><strong>Важный текст (strong)</strong>, <em>акцент интонацией (em)</em>, <b>ключевое слово (b)</b>,
+                    <i>термин или название (i)</i>, <mark>отмеченный фрагмент (mark)</mark>,
+                    <small>мелкий шрифт (small)</small>, <s>устаревшее (s)</s>, <del>удалено</del> и <ins>добавлено</ins>,
+                    <u>подчёркнутое (u)</u>. Формулы: H<sub>2</sub>O, 10<sup>3</sup>.</p>
+                <p>Сокращения: <abbr title="Магнитно-резонансная томография">МРТ</abbr>,
+                    <abbr title="Электрокардиограмма">ЭКГ</abbr>,
+                    <abbr title="Международная классификация болезней">МКБ</abbr>.</p>
+                <p>Определение: <dfn id="def-anamnez">Анамнез</dfn> — совокупность сведений о развитии болезни.
+                    Термин <dfn><abbr title="Ультразвуковое исследование">УЗИ</abbr></dfn> означает исследование ультразвуком.</p>
+                <figure>
+                    <blockquote cite="https://ru.wikipedia.org/wiki/Гиппократ">
+                        <p>Врач-философ подобен богу.</p>
+                    </blockquote>
+                    <figcaption>— <cite>Гиппократ</cite>, древнегреческий врач</figcaption>
+                </figure>
+                <p>Короткая цитата в строке: <q cite="https://example.com">Лучшее лекарство — профилактика</q>.</p>
+                <p>Дата и время: приём назначен на
+                    <time datetime="{{ today|date:'Y-m-d' }}T10:30">{{ today|date:"d/m/Y" }} в 10:30</time>;
+                    длительность <time datetime="PT45M">45 минут</time>.</p>
+                <p>Клавиши и вывод: нажмите <kbd>Ctrl</kbd> + <kbd>S</kbd>; программа выводит <samp>Данные сохранены</samp>;
+                    переменная <var>x</var> равна 5; встроенный код <code>python manage.py runserver</code>.</p>
+                <p>Направление текста: <bdi>مرحبا</bdi> и <bdo dir="rtl">abc</bdo>. Иностранное слово: <span lang="en">health care</span>.</p>
+                <h3 class="h5">Пример листинга (pre + code)</h3>
+<pre><code>def total(prices, discount=0):
+    """Сумма заказа со скидкой в процентах."""
+    return sum(prices) * (100 - discount) / 100
+
+print(total([40, 20], 10))   # 54.0</code></pre>
+                <address>
+                    Контакты автора (address): <a href="mailto:info@zdorovie.by">info@zdorovie.by</a>,
+                    г. Минск, ул. Ленина, 1.
+                </address>
+                <hr>
+                <p>Сгенерированный абзац: {{ lorem_paragraphs.1 }}</p>
+            </section>
+
+            <section id="poem" class="demo-section mb-5" aria-labelledby="poem-h">
+                <h2 id="poem-h" class="h3">3. Четверостишие: фиксированный и потенциальный перенос строки</h2>
+                <p>Фиксированный перенос строки — элемент <code>&lt;br&gt;</code>:</p>
+                <p class="poem">
+                    Здоровье — главное богатство,<br>
+                    Его беречь нам суждено.<br>
+                    Врачей не надо опасаться —<br>
+                    Они помогут всё равно.
+                </p>
+                <p>Потенциальный перенос — <code>&lt;wbr&gt;</code> (браузер переносит слово, только если оно не помещается):</p>
+                <div class="narrow-box">
+                    Электро<wbr>кардио<wbr>графия, рентгено<wbr>логия, ультра<wbr>звуковая диагностика
+                </div>
+                <p class="mt-2">Мягкий перенос <code>&amp;shy;</code>: гипер&shy;тони&shy;ческая бо&shy;лезнь.</p>
+            </section>
+
+            <section id="links" class="demo-section mb-5" aria-labelledby="links-h">
+                <h2 id="links-h" class="h3">4. Ссылки разного вида и якоря</h2>
+                <ul>
+                    <li>Внутренняя: <a href="{% url 'clinic:service_list' %}">каталог услуг</a>.</li>
+                    <li>Внешняя в новой вкладке: <a href="https://developer.mozilla.org/ru/" target="_blank" rel="noopener noreferrer" hreflang="ru">MDN</a>.</li>
+                    <li>Не передавать вес поисковикам: <a href="https://example.com" rel="nofollow external">пример</a>.</li>
+                    <li>Скачать документ: <a href="{% static 'demo/pamyatka.pdf' %}" download="pamyatka-pacienta.pdf" type="application/pdf">памятка пациента (PDF, 24 КБ)</a>.</li>
+                    <li>Почта: <a href="mailto:info@zdorovie.by?subject=Вопрос">написать письмо</a>; телефон: <a href="tel:+375171234567">+375 (17) 123-45-67</a>.</li>
+                    <li>Якорь на этой странице: <a href="#def-anamnez">к определению «Анамнез»</a>; <a href="#top">наверх</a>.</li>
+                    <li>Якорь на другой странице: <a href="{% url 'pages:about' %}#history">О нас, история</a>.</li>
+                    <li>Ссылка-изображение: <a href="{% url 'clinic:home' %}"><img src="{% static 'img/favicon-32.png' %}" alt="На главную" width="32" height="32"></a>.</li>
+                    <li>Ссылка с подсказкой: <a href="{% url 'pages:privacy' %}" title="Как мы храним данные">политика конфиденциальности</a>.</li>
+                </ul>
+            </section>
+
+            <section id="containers" class="demo-section mb-5" aria-labelledby="cont-h">
+                <h2 id="cont-h" class="h3">5. Контейнерные элементы и списки</h2>
+                <div class="d-flex gap-3 flex-wrap mb-3">
+                    <div class="border p-2">блок <code>div</code></div>
+                    <div class="border p-2">строчный <span class="bg-warning">span</span></div>
+                    <aside class="border p-2">боковая заметка <code>aside</code></aside>
+                    <section class="border p-2" aria-label="Пример раздела">раздел <code>section</code></section>
+                </div>
+                <details class="mb-3">
+                    <summary>Раскрываемый блок (details/summary)</summary>
+                    <p>{{ lorem_title }} — содержимое показывается по клику.</p>
+                </details>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h3 class="h6">Маркированный</h3>
+                        <ul>{% for item in lorem_items %}<li>{{ item }}</li>{% endfor %}</ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h6">Нумерованный (start, reversed)</h3>
+                        <ol start="3" reversed>{% for item in lorem_items %}<li>{{ item }}</li>{% endfor %}</ol>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="h6">Вложенный</h3>
+                        <ul>
+                            <li>Отделения
+                                <ol type="a">
+                                    <li>Терапевтическое</li>
+                                    <li>Хирургическое</li>
+                                </ol>
+                            </li>
+                            <li>Диагностика</li>
+                        </ul>
+                    </div>
+                </div>
+                <h3 class="h6">Список определений (dl)</h3>
+                <dl class="row">
+                    <dt class="col-sm-3">Терапевт</dt><dd class="col-sm-9">Врач общей практики.</dd>
+                    <dt class="col-sm-3">Кардиолог</dt><dd class="col-sm-9">Лечит заболевания сердца и сосудов.</dd>
+                </dl>
+            </section>
+
+            <section id="figures" class="demo-section mb-5" aria-labelledby="fig-h">
+                <h2 id="fig-h" class="h3">6. Изображения и фигуры</h2>
+                <figure class="figure">
+                    <img src="{% static 'demo/figure-chart.png' %}" class="figure-img img-fluid rounded" width="600" height="360"
+                         alt="Столбчатая диаграмма: число приёмов растёт от января к маю" loading="lazy">
+                    <figcaption class="figure-caption">Рис. 1. Приёмы по месяцам (условные данные).</figcaption>
+                </figure>
+                <h3 class="h6">Адаптивное изображение: srcset, sizes и picture (WebP/JPEG)</h3>
+                <picture>
+                    <source type="image/webp" media="(min-width: 768px)"
+                            srcset="{% static 'demo/hero-800.webp' %} 800w, {% static 'demo/hero-1200.webp' %} 1200w" sizes="(min-width: 992px) 66vw, 90vw">
+                    <source type="image/webp" srcset="{% static 'demo/hero-480.webp' %}">
+                    <img src="{% static 'demo/hero-800.jpg' %}"
+                         srcset="{% static 'demo/hero-480.jpg' %} 480w, {% static 'demo/hero-800.jpg' %} 800w, {% static 'demo/hero-1200.jpg' %} 1200w"
+                         sizes="(min-width: 992px) 66vw, 90vw" class="img-fluid rounded" width="800" height="333"
+                         alt="Баннер медицинского центра «Здоровье»" loading="lazy">
+                </picture>
+            </section>
+
+            <section id="navs" class="demo-section mb-5" aria-labelledby="nav-h">
+                <h2 id="nav-h" class="h3">7. Навигация: горизонтальная и вертикальная</h2>
+                <nav aria-label="Горизонтальное меню (пример)">
+                    <ul class="nav nav-pills mb-3">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#navs">Текущая</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'clinic:service_list' %}">Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'clinic:doctor_list' %}">Врачи</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'pages:contacts' %}">Контакты</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Вертикальное меню (пример)">
+                    <ul class="nav flex-column border rounded p-2" style="max-width:16rem">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'pages:news' %}">Новости</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'pages:glossary' %}">Словарь</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'pages:vacancies' %}">Вакансии</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Хлебные крошки" class="mt-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'clinic:home' %}">Главная</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Справочник</li>
+                    </ol>
+                </nav>
+            </section>
+
+            <section id="table" class="demo-section mb-5" aria-labelledby="table-h">
+                <h2 id="table-h" class="h3">8. Таблица с заголовочными ячейками, объединением и атрибутом headers</h2>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center">
+                        <caption>Приёмы и выручка по врачам за первое полугодие (условные данные)</caption>
+                        <thead>
+                            <tr>
+                                <th id="h-doctor" rowspan="2" scope="col">Врач</th>
+                                <th id="h-spec" rowspan="2" scope="col">Специальность</th>
+                                <th id="h-visits" colspan="3" scope="colgroup">Число приёмов</th>
+                                <th id="h-income" rowspan="2" scope="col">Выручка, BYN</th>
+                            </tr>
+                            <tr>
+                                <th id="h-m1" headers="h-visits" scope="col">Январь</th>
+                                <th id="h-m2" headers="h-visits" scope="col">Февраль</th>
+                                <th id="h-m3" headers="h-visits" scope="col">Март</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th id="r-ivanov" scope="row">Иванов И. И.</th>
+                                <td headers="r-ivanov h-spec">Терапевт</td>
+                                <td headers="r-ivanov h-visits h-m1">42</td>
+                                <td headers="r-ivanov h-visits h-m2">38</td>
+                                <td headers="r-ivanov h-visits h-m3">51</td>
+                                <td headers="r-ivanov h-income">3 275,50</td>
+                            </tr>
+                            <tr>
+                                <th id="r-petrov" scope="row">Петров П. П.</th>
+                                <td headers="r-petrov h-spec">Хирург</td>
+                                <td headers="r-petrov h-visits h-m1">25</td>
+                                <td headers="r-petrov h-visits h-m2">29</td>
+                                <td headers="r-petrov h-visits h-m3">31</td>
+                                <td headers="r-petrov h-income">4 120,00</td>
+                            </tr>
+                            <tr>
+                                <th id="r-kozlov" scope="row">Козлов С. С.</th>
+                                <td headers="r-kozlov h-spec">Кардиолог</td>
+                                <td headers="r-kozlov h-visits h-m1">30</td>
+                                <td headers="r-kozlov h-visits h-m2">33</td>
+                                <td headers="r-kozlov h-visits h-m3">28</td>
+                                <td headers="r-kozlov h-income">5 010,25</td>
+                            </tr>
+                            <tr>
+                                <th id="r-sidorova" scope="row">Сидорова А. А.</th>
+                                <td colspan="4" headers="r-sidorova h-spec">в отпуске — данных нет (объединённые ячейки)</td>
+                                <td headers="r-sidorova h-income">0,00</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th id="r-total" scope="row" colspan="2">Итого</th>
+                                <td headers="r-total h-visits h-m1">97</td>
+                                <td headers="r-total h-visits h-m2">100</td>
+                                <td headers="r-total h-visits h-m3">110</td>
+                                <td headers="r-total h-income">12 405,75</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <section id="forms" class="demo-section mb-5" aria-labelledby="forms-h">
+                <h2 id="forms-h" class="h3">9. Формы, элементы управления и их валидация</h2>
+                <p>Валидация: HTML5-атрибуты (<code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code>,
+                    <code>minlength</code>, <code>maxlength</code>, <code>type</code>) и Constraint Validation API.
+                    Неверное поле подсвечивается, браузер показывает сообщение.</p>
+                {% if submitted is not None %}
+                <output class="alert alert-success d-block" role="status">
+                    Форма прошла проверку. Получено:
+                    <ul class="mb-0">{% for k, v in submitted %}<li><code>{{ k }}</code> = {{ v|default:"—" }}</li>{% endfor %}</ul>
+                </output>
+                {% endif %}
+                <form class="demo-form" id="demo-form" method="get" action="{% url 'clinic:html_demo' %}#forms" autocomplete="on">
+                    <input type="hidden" name="demo_form" value="1">
+                    <fieldset class="mb-3">
+                        <legend class="h5">Личные данные</legend>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="f-name" class="form-label">Имя (только буквы, от 2 символов) *</label>
+                                <input class="form-control" type="text" id="f-name" name="name" required minlength="2" maxlength="40"
+                                       pattern="[A-Za-zА-Яа-яЁё\- ]+" placeholder="Иван" autocomplete="given-name">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-email" class="form-label">Email *</label>
+                                <input class="form-control" type="email" id="f-email" name="email" required placeholder="name@example.com" autocomplete="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-phone" class="form-label">Телефон +375 (XX) XXX-XX-XX</label>
+                                <input class="form-control" type="tel" id="f-phone" name="phone" data-phone-mask placeholder="+375 (29) 123-45-67"
+                                       pattern="\+375 \(\d{2}\) \d{3}-\d{2}-\d{2}" title="Формат: +375 (29) 123-45-67" autocomplete="tel">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-pass" class="form-label">Пароль (от 8 символов)</label>
+                                <input class="form-control" type="password" id="f-pass" name="password" minlength="8" autocomplete="new-password">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-birth" class="form-label">Дата рождения (18+)</label>
+                                <input class="form-control" type="date" id="f-birth" name="birth" min="1900-01-01" max="{{ adult_limit|date:'Y-m-d' }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-site" class="form-label">Сайт</label>
+                                <input class="form-control" type="url" id="f-site" name="site" placeholder="https://example.com">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-3">
+                        <legend class="h5">Запись на приём</legend>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="f-date" class="form-label">Дата приёма</label>
+                                <input class="form-control" type="date" id="f-date" name="visit_date" min="{{ today|date:'Y-m-d' }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-time" class="form-label">Время (08:00–19:00, шаг 30 мин)</label>
+                                <input class="form-control" type="time" id="f-time" name="visit_time" min="08:00" max="19:00" step="1800">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-dt" class="form-label">Дата и время (datetime-local)</label>
+                                <input class="form-control" type="datetime-local" id="f-dt" name="visit_dt">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-month" class="form-label">Месяц</label>
+                                <input class="form-control" type="month" id="f-month" name="month">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-week" class="form-label">Неделя</label>
+                                <input class="form-control" type="week" id="f-week" name="week">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-count" class="form-label">Число услуг (1–20)</label>
+                                <input class="form-control" type="number" id="f-count" name="count" min="1" max="20" step="1" value="1">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-doctor" class="form-label">Врач (select + optgroup) *</label>
+                                <select class="form-select" id="f-doctor" name="doctor" required>
+                                    <option value="">— выберите —</option>
+                                    <optgroup label="Терапия">
+                                        <option>Иванов И. И.</option>
+                                    </optgroup>
+                                    <optgroup label="Хирургия">
+                                        <option>Петров П. П.</option>
+                                    </optgroup>
+                                    <optgroup label="Кардиология">
+                                        <option>Козлов С. С.</option>
+                                    </optgroup>
+                                    <option disabled>Сидорова А. А. (недоступна)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-services" class="form-label">Услуги (множественный выбор)</label>
+                                <select class="form-select" id="f-services" name="services" multiple size="3">
+                                    <option value="ecg" selected>ЭКГ</option>
+                                    <option value="uzi">УЗИ</option>
+                                    <option value="blood">Анализ крови</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-city" class="form-label">Город (input + datalist)</label>
+                                <input class="form-control" id="f-city" name="city" list="cities" placeholder="Начните вводить">
+                                <datalist id="cities">
+                                    <option value="Минск"></option>
+                                    <option value="Брест"></option>
+                                    <option value="Гомель"></option>
+                                    <option value="Гродно"></option>
+                                </datalist>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="f-search" class="form-label">Поиск</label>
+                                <input class="form-control" type="search" id="f-search" name="q" placeholder="Название услуги">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-3">
+                        <legend class="h5">Выбор вариантов</legend>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <p class="mb-1" id="gender-label">Пол (radio) *</p>
+                                <div role="radiogroup" aria-labelledby="gender-label">
+                                    <div class="form-check"><input class="form-check-input" type="radio" name="gender" id="g-m" value="m" required><label class="form-check-label" for="g-m">Мужской</label></div>
+                                    <div class="form-check"><input class="form-check-input" type="radio" name="gender" id="g-f" value="f"><label class="form-check-label" for="g-f">Женский</label></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <p class="mb-1">Напоминания (checkbox)</p>
+                                <div class="form-check"><input class="form-check-input" type="checkbox" name="notify" id="n-sms" value="sms"><label class="form-check-label" for="n-sms">SMS</label></div>
+                                <div class="form-check"><input class="form-check-input" type="checkbox" name="notify" id="n-mail" value="mail" checked><label class="form-check-label" for="n-mail">Email</label></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="f-range" class="form-label">Удобство времени (0–10)</label>
+                                <output id="range-out" for="f-range" class="d-block">5</output>
+                                <input class="form-range" type="range" id="f-range" name="comfort" min="0" max="10" step="1" value="5">
+                                <label for="f-color" class="form-label">Любимый цвет</label>
+                                <input class="form-control form-control-color" type="color" id="f-color" name="color" value="#0d6efd">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="mb-3">
+                        <label for="f-text" class="form-label">Комментарий (от 10 до 200 символов)</label>
+                        <textarea class="form-control" id="f-text" name="comment" rows="3" minlength="10" maxlength="200" placeholder="Опишите жалобы"></textarea>
+                        <div class="form-text">Осталось символов: <output id="left-out" for="f-text">200</output></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="f-file" class="form-label">Файл (изображение или PDF)</label>
+                        <input class="form-control" type="file" id="f-file" name="attachment" accept="image/*,.pdf">
+                    </div>
+                    <div class="mb-3">
+                        <label for="f-progress" class="form-label">Заполнено полей</label>
+                        <progress id="f-progress" class="w-100" max="100" value="0">0%</progress>
+                        <meter min="0" max="100" low="30" high="70" optimum="100" value="40" title="Заполнение">40</meter>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="f-agree" name="agree" required>
+                        <label class="form-check-label" for="f-agree">Согласен с <a href="{% url 'pages:privacy' %}">политикой конфиденциальности</a> *</label>
+                    </div>
+                    <p id="demo-msg" class="text-danger" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                    <button type="reset" class="btn btn-outline-secondary">Сбросить</button>
+                    <button type="button" class="btn btn-outline-info" id="fill-btn">Заполнить примером</button>
+                    <input type="submit" class="btn btn-outline-primary" value="Отправить (input submit)" formnovalidate>
+                </form>
+            </section>
+
+            <section id="media" class="demo-section mb-5" aria-labelledby="media-h">
+                <h2 id="media-h" class="h3">10. iframe, аудио и видео</h2>
+                <h3 class="h5">iframe — карта OpenStreetMap</h3>
+                <div class="ratio ratio-16x9 mb-3">
+                    <iframe title="Карта: расположение медицинского центра в Минске" loading="lazy"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=27.50%2C53.88%2C27.60%2C53.93&amp;layer=mapnik"
+                            referrerpolicy="no-referrer"></iframe>
+                </div>
+                <h3 class="h5">Аудио</h3>
+                <figure>
+                    <audio controls preload="none">
+                        <source src="{% static 'demo/melody.mp3' %}" type="audio/mpeg">
+                        <source src="{% static 'demo/melody.ogg' %}" type="audio/ogg">
+                        Ваш браузер не поддерживает аудио. <a href="{% static 'demo/melody.mp3' %}" download>Скачать мелодию</a>.
+                    </audio>
+                    <figcaption class="text-muted small">Синтезированная мелодия (генератор звука в скрипте).</figcaption>
+                </figure>
+                <h3 class="h5">Видео с субтитрами</h3>
+                <figure>
+                    <video controls preload="metadata" class="w-100" style="max-width:640px" poster="{% static 'demo/promo-poster.jpg' %}" width="640" height="360">
+                        <source src="{% static 'demo/promo.mp4' %}" type="video/mp4">
+                        <track kind="subtitles" src="{% static 'demo/promo.ru.vtt' %}" srclang="ru" label="Русский" default>
+                        Ваш браузер не поддерживает видео. <a href="{% static 'demo/promo.mp4' %}" download>Скачать ролик</a>.
+                    </video>
+                    <figcaption class="text-muted small">Рекламный ролик центра.</figcaption>
+                </figure>
+            </section>
+
+            <section id="global" class="demo-section mb-5" aria-labelledby="global-h">
+                <h2 id="global-h" class="h3">11. Глобальные атрибуты</h2>
+                <ul>
+                    <li><span id="ga-id" class="highlight" title="Подсказка при наведении (title)">id, class, title</span></li>
+                    <li><span lang="en" translate="no">lang="en" translate="no"</span>; <span dir="rtl" lang="ar">dir="rtl"</span></li>
+                    <li><button type="button" class="btn btn-sm btn-outline-secondary" id="data-btn" data-doctor-id="15" data-role="therapist">data-* атрибуты: нажмите, JS прочитает <code>dataset</code></button> <output id="data-out"></output></li>
+                    <li><span tabindex="0">tabindex="0" — фокус с клавиатуры</span>; <a href="#global" accesskey="g">accesskey="g"</a></li>
+                    <li><span contenteditable="true" spellcheck="true" class="border px-1">contenteditable + spellcheck: можно редактировать</span></li>
+                    <li><span draggable="true" class="border px-1">draggable="true"</span>; <span hidden>hidden — скрытый текст</span>; <span style="color:#0d6efd">style</span></li>
+                    <li><span role="note" aria-label="Пример ARIA">role и aria-* — доступность</span></li>
+                </ul>
+            </section>
+
+            <footer>
+                <p><a href="#top">↑ Наверх</a></p>
+            </footer>
+        </article>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    (function () {
+        const form = document.getElementById('demo-form');
+        const msg = document.getElementById('demo-msg');
+        const progress = document.getElementById('f-progress');
+        const range = document.getElementById('f-range');
+        const text = document.getElementById('f-text');
+        range.addEventListener('input', function () { document.getElementById('range-out').value = range.value; });
+        text.addEventListener('input', function () { document.getElementById('left-out').value = text.maxLength - text.value.length; });
+        function updateProgress() {
+            const fields = form.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea, select');
+            let filled = 0;
+            fields.forEach(function (f) { if (f.value) filled++; });
+            progress.value = Math.round(filled * 100 / fields.length);
+        }
+        form.addEventListener('input', updateProgress);
+        // Constraint Validation API: свои сообщения об ошибках
+        form.querySelectorAll('input, textarea, select').forEach(function (f) {
+            f.addEventListener('invalid', function () {
+                if (f.validity.patternMismatch && f.title) f.setCustomValidity(f.title);
+                else if (f.validity.valueMissing) f.setCustomValidity('Заполните это поле');
+                else if (f.validity.tooShort) f.setCustomValidity('Слишком коротко: минимум ' + f.minLength + ' симв.');
+                else if (f.validity.rangeOverflow || f.validity.rangeUnderflow) f.setCustomValidity('Значение вне допустимого диапазона');
+                else f.setCustomValidity('');
+            });
+            f.addEventListener('input', function () { f.setCustomValidity(''); });
+        });
+        form.addEventListener('submit', function (e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                msg.hidden = false;
+                msg.textContent = 'Исправьте отмеченные поля.';
+            } else { msg.hidden = true; }
+        });
+        document.getElementById('data-btn').addEventListener('click', function () {
+            const d = this.dataset;
+            document.getElementById('data-out').textContent = 'doctorId = ' + d.doctorId + ', role = ' + d.role;
+        });
+        document.getElementById('fill-btn').addEventListener('click', function () {
+            form.elements['name'].value = 'Иван';
+            form.elements['email'].value = 'ivan@example.com';
+            form.elements['phone'].value = '+375 (29) 123-45-67';
+            form.elements['doctor'].value = 'Иванов И. И.';
+            form.elements['gender'].value = 'm';
+            form.elements['agree'].checked = true;
+            updateProgress();
+        });
+    })();
+</script>
+{% endblock %}

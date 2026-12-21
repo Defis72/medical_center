@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ service.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'clinic:service_list' %}">Услуги</a></li>
+        <li class="breadcrumb-item active">{{ service.name }}</li>
+    </ol>
+</nav>
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="h2">{{ service.name }}</h1>
+        <span class="badge bg-secondary mb-3">{{ service.category.name }}</span>
+        <p>{{ service.description }}</p>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h2 class="h3 text-primary">{{ service.price }} руб.</h2>
+                <p><i class="bi bi-clock"></i> {{ service.duration_minutes }} минут</p>
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'clinic:cart_add' service.pk %}" class="mb-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success w-100"><i class="bi bi-cart-plus"></i> Добавить в корзину</button>
+                </form>
+                <a href="{% url 'clinic:appointment_create' %}" class="btn btn-outline-primary w-100">Записаться на приём</a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-success w-100 mb-2"><i class="bi bi-cart-plus"></i> Войдите, чтобы добавить в корзину</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

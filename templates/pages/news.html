@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Новости{% endblock %}
+{% block meta_description %}Новости медицинского центра «Здоровье»: акции, открытия отделений, профилактические программы.{% endblock %}
+{% block content %}
+<h1 class="h2">Новости</h1>
+<div class="row g-3">
+    {% for article in articles %}
+    <div class="col-md-6">
+        <article class="card h-100">
+            {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}" class="card-img-top" style="height:200px;object-fit:cover" loading="lazy" width="600" height="200">{% endif %}
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ article.title }}</h2>
+                <p class="card-text">{{ article.summary|default:article.content|truncatewords:25 }}</p>
+            </div>
+            <footer class="card-footer d-flex justify-content-between align-items-center">
+                <small class="text-muted"><time datetime="{{ article.published_at|date:'Y-m-d' }}">{{ article.published_at|date:"d/m/Y" }}</time></small>
+                <a href="{% url 'pages:news_detail' article.pk %}" class="btn btn-sm btn-outline-primary">Читать далее<span class="visually-hidden">: {{ article.title }}</span></a>
+            </footer>
+        </article>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">Новостей пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}

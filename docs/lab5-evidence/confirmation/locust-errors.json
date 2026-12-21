@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "stress-384",
+    "method": "GET",
+    "name": "Врачи",
+    "error": "CatchResponseError(\"OSError: [Errno 49] Can't assign requested address\")",
+    "occurrences": 466,
+    "first_seen": 1796052352.517313,
+    "last_seen": 1796052359.827065
+  },
+  {
+    "stage": "stress-384",
+    "method": "GET",
+    "name": "Главная",
+    "error": "CatchResponseError(\"OSError: [Errno 49] Can't assign requested address\")",
+    "occurrences": 965,
+    "first_seen": 1796052352.5216022,
+    "last_seen": 1796052359.82409
+  },
+  {
+    "stage": "stress-384",
+    "method": "GET",
+    "name": "Услуги",
+    "error": "CatchResponseError(\"OSError: [Errno 49] Can't assign requested address\")",
+    "occurrences": 900,
+    "first_seen": 1796052352.523235,
+    "last_seen": 1796052359.82773
+  }
+]
